@@ -253,7 +253,7 @@ func (c *Client) GetAllLeaguesForUser(user_id string, sport string, season int) 
 
 	// Sleeper only has data from 2009 to present
 	if season < 2009 || season > time.Now().Year() {
-		return leagues, errors.New("invalid year - must be between 2008 and current")
+		return leagues, errors.New("invalid year - must be between 2009 and current")
 	}
 
 	url := fmt.Sprintf("%s/v1/user/%s/leagues/%s/%d", c.sleeperURL, user_id, sport, season)

@@ -92,7 +92,7 @@ func (c *Client) GetDraftsForUser(user_id string, sport string, season int) ([]D
 
 	// Sleeper only has data from 2009 to present
 	if season < 2009 || season > time.Now().Year() {
-		return drafts, errors.New("invalid year - must be between 2008 and current")
+		return drafts, errors.New("invalid year - must be between 2009 and current")
 	}
 
 	url := fmt.Sprintf("%s/v1/user/%s/drafts/%s/%d", c.sleeperURL, user_id, sport, season)

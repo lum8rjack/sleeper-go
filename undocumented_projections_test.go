@@ -179,6 +179,9 @@ func TestGetNflProjections(t *testing.T) {
 		if r.URL.Path != expectedPath {
 			t.Errorf("Expected path %s, got %s", expectedPath, r.URL.Path)
 		}
+		if r.URL.Query().Get("season_type") != "regular" {
+			t.Errorf("Expected season_type regular, got %s", r.URL.Query().Get("season_type"))
+		}
 		w.WriteHeader(http.StatusOK)
 		w.Write(mockData)
 	}))

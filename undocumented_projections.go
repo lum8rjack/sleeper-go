@@ -85,10 +85,10 @@ func (c *Client) GetNflProjections(season int, week int) (Projections, error) {
 
 	// Sleeper only has data from 2009 to present
 	if season < 2009 || season > time.Now().Year() {
-		return projections, errors.New("invalid year - must be between 2008 and current")
+		return projections, errors.New("invalid year - must be between 2009 and current")
 	}
 
-	url := fmt.Sprintf("%s/projections/nfl/%d/%d?eason_type=regular&position[]=FLEX&position[]=K&position[]=QB&position[]=RB&position[]=TE&position[]=WR&position[]=DEF", c.sleeperURL, season, week)
+	url := fmt.Sprintf("%s/projections/nfl/%d/%d?season_type=regular&position[]=FLEX&position[]=K&position[]=QB&position[]=RB&position[]=TE&position[]=WR&position[]=DEF", c.sleeperURL, season, week)
 
 	data, err := c.getRequest(url)
 	if err != nil {

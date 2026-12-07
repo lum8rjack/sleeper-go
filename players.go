@@ -153,7 +153,7 @@ func (c *Client) GetTrendingPlayers(sport string, trending_type string) ([]Trend
 func (c *Client) GetTrendingPlayersParams(sport string, trending_type string, hours int, limit int) ([]TrendingPlayer, error) {
 	trendingPlayer := []TrendingPlayer{}
 
-	url := fmt.Sprintf("%s/v1/players/%s/trending/%s?loopback_hours=%d&limit=%d", c.sleeperURL, sport, trending_type, hours, limit)
+	url := fmt.Sprintf("%s/v1/players/%s/trending/%s?lookback_hours=%d&limit=%d", c.sleeperURL, sport, trending_type, hours, limit)
 
 	data, err := c.getRequest(url)
 	if err != nil {

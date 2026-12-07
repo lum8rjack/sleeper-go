@@ -27,7 +27,7 @@ func (c *Client) GetNflSchedule(year int, postseason bool) (NflSchedule, error) 
 
 	// Sleeper only has data from 2009 to present
 	if year < 2009 || year > time.Now().Year() {
-		return schedule, errors.New("invalid year - must be between 2008 and current")
+		return schedule, errors.New("invalid year - must be between 2009 and current")
 	}
 
 	url := fmt.Sprintf("%s/schedule/nfl/%s/%d", c.sleeperURL, reg, year)
@@ -203,7 +203,7 @@ func (c *Client) GetNflScores(year int, postseason bool) (NflScores, error) {
 
 	// Sleeper only has data from 2009 to present
 	if year < 2009 || year > time.Now().Year() {
-		return scores, errors.New("invalid year - must be between 2008 and current")
+		return scores, errors.New("invalid year - must be between 2009 and current")
 	}
 
 	url := fmt.Sprintf("%s/scores/nfl/%s/%d", c.sleeperURL, reg, year)

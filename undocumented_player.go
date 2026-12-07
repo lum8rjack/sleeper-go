@@ -191,7 +191,7 @@ func (c *Client) GetNflPlayerResearch(year int, week int, postseason bool) (map[
 
 	// Sleeper only has data from 2009 to present
 	if year < 2009 || year > time.Now().Year() {
-		return results, errors.New("invalid year - must be between 2008 and current")
+		return results, errors.New("invalid year - must be between 2009 and current")
 	}
 
 	url := fmt.Sprintf("%s/players/nfl/research/%s/%d/%d", c.sleeperURL, reg, year, week)

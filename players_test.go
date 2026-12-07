@@ -219,6 +219,12 @@ func TestGetTrendingPlayersParams(t *testing.T) {
 
 	// Create test server
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("lookback_hours") != "24" {
+			t.Errorf("Expected lookback_hours 24, got %s", r.URL.Query().Get("lookback_hours"))
+		}
+		if r.URL.Query().Get("limit") != "10" {
+			t.Errorf("Expected limit 10, got %s", r.URL.Query().Get("limit"))
+		}
 		w.WriteHeader(http.StatusOK)
 		w.Write(mockData)
 	}))
