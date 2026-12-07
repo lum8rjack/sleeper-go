@@ -1,6 +1,9 @@
 package sleeper
 
-import "context"
+import (
+	"context"
+	"slices"
+)
 
 type customTeamInfo struct {
 	DisplayName string
@@ -52,11 +55,14 @@ func (c *Client) GetTeamMatchups(ctx context.Context, leagueID string, week int)
 		}
 	}
 
-	for _, m := range allmatchups {
-		matchups = append(matchups, m)
+	ids := make([]int, 0, len(allmatchups))
+	for id := range allmatchups {
+		ids = append(ids, id)
 	}
-
-	clear(allmatchups)
+	slices.Sort(ids)
+	for _, id := range ids {
+		matchups = append(matchups, allmatchups[id])
+	}
 
 	return matchups, nil
 }
@@ -96,11 +102,14 @@ func (c *Client) GetScoreboards(ctx context.Context, leagueID string, week int) 
 
 	}
 
-	for _, ac := range allscoreboards {
-		scoreboards = append(scoreboards, ac)
+	ids := make([]int, 0, len(allscoreboards))
+	for id := range allscoreboards {
+		ids = append(ids, id)
 	}
-
-	clear(allscoreboards)
+	slices.Sort(ids)
+	for _, id := range ids {
+		scoreboards = append(scoreboards, allscoreboards[id])
+	}
 
 	return scoreboards, nil
 }

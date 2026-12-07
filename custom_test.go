@@ -14,46 +14,14 @@ func TestGetTeamMatchups(t *testing.T) {
 		{
 			UserID:      "1",
 			DisplayName: "User 1",
-			Metadata: struct {
-				AllowPn                 string `json:"allow_pn"`
-				AllowSms                string `json:"allow_sms"`
-				Avatar                  string `json:"avatar"`
-				MascotMessage           string `json:"mascot_message"`
-				MentionPn               string `json:"mention_pn"`
-				PlayerLikePn            string `json:"player_like_pn"`
-				PlayerNicknameUpdate    string `json:"player_nickname_update"`
-				TeamName                string `json:"team_name"`
-				TeamNameUpdate          string `json:"team_name_update"`
-				TradeBlockPn            string `json:"trade_block_pn"`
-				TransactionCommissioner string `json:"transaction_commissioner"`
-				TransactionFreeAgent    string `json:"transaction_free_agent"`
-				TransactionTrade        string `json:"transaction_trade"`
-				TransactionWaiver       string `json:"transaction_waiver"`
-				UserMessagePn           string `json:"user_message_pn"`
-			}{
+			Metadata: LeagueUserMetadata{
 				TeamName: "Team 1",
 			},
 		},
 		{
 			UserID:      "2",
 			DisplayName: "User 2",
-			Metadata: struct {
-				AllowPn                 string `json:"allow_pn"`
-				AllowSms                string `json:"allow_sms"`
-				Avatar                  string `json:"avatar"`
-				MascotMessage           string `json:"mascot_message"`
-				MentionPn               string `json:"mention_pn"`
-				PlayerLikePn            string `json:"player_like_pn"`
-				PlayerNicknameUpdate    string `json:"player_nickname_update"`
-				TeamName                string `json:"team_name"`
-				TeamNameUpdate          string `json:"team_name_update"`
-				TradeBlockPn            string `json:"trade_block_pn"`
-				TransactionCommissioner string `json:"transaction_commissioner"`
-				TransactionFreeAgent    string `json:"transaction_free_agent"`
-				TransactionTrade        string `json:"transaction_trade"`
-				TransactionWaiver       string `json:"transaction_waiver"`
-				UserMessagePn           string `json:"user_message_pn"`
-			}{
+			Metadata: LeagueUserMetadata{
 				TeamName: "Team 2",
 			},
 		},
@@ -63,15 +31,7 @@ func TestGetTeamMatchups(t *testing.T) {
 		{
 			RosterID: 1,
 			OwnerID:  "1",
-			Settings: struct {
-				Fpts             int `json:"fpts"`
-				Losses           int `json:"losses"`
-				Ties             int `json:"ties"`
-				TotalMoves       int `json:"total_moves"`
-				WaiverBudgetUsed int `json:"waiver_budget_used"`
-				WaiverPosition   int `json:"waiver_position"`
-				Wins             int `json:"wins"`
-			}{
+			Settings: RosterSettings{
 				Wins:   5,
 				Losses: 2,
 			},
@@ -79,15 +39,7 @@ func TestGetTeamMatchups(t *testing.T) {
 		{
 			RosterID: 2,
 			OwnerID:  "2",
-			Settings: struct {
-				Fpts             int `json:"fpts"`
-				Losses           int `json:"losses"`
-				Ties             int `json:"ties"`
-				TotalMoves       int `json:"total_moves"`
-				WaiverBudgetUsed int `json:"waiver_budget_used"`
-				WaiverPosition   int `json:"waiver_position"`
-				Wins             int `json:"wins"`
-			}{
+			Settings: RosterSettings{
 				Wins:   3,
 				Losses: 4,
 			},
@@ -178,46 +130,14 @@ func TestGetScoreboards(t *testing.T) {
 		{
 			UserID:      "1",
 			DisplayName: "User 1",
-			Metadata: struct {
-				AllowPn                 string `json:"allow_pn"`
-				AllowSms                string `json:"allow_sms"`
-				Avatar                  string `json:"avatar"`
-				MascotMessage           string `json:"mascot_message"`
-				MentionPn               string `json:"mention_pn"`
-				PlayerLikePn            string `json:"player_like_pn"`
-				PlayerNicknameUpdate    string `json:"player_nickname_update"`
-				TeamName                string `json:"team_name"`
-				TeamNameUpdate          string `json:"team_name_update"`
-				TradeBlockPn            string `json:"trade_block_pn"`
-				TransactionCommissioner string `json:"transaction_commissioner"`
-				TransactionFreeAgent    string `json:"transaction_free_agent"`
-				TransactionTrade        string `json:"transaction_trade"`
-				TransactionWaiver       string `json:"transaction_waiver"`
-				UserMessagePn           string `json:"user_message_pn"`
-			}{
+			Metadata: LeagueUserMetadata{
 				TeamName: "Team 1",
 			},
 		},
 		{
 			UserID:      "2",
 			DisplayName: "User 2",
-			Metadata: struct {
-				AllowPn                 string `json:"allow_pn"`
-				AllowSms                string `json:"allow_sms"`
-				Avatar                  string `json:"avatar"`
-				MascotMessage           string `json:"mascot_message"`
-				MentionPn               string `json:"mention_pn"`
-				PlayerLikePn            string `json:"player_like_pn"`
-				PlayerNicknameUpdate    string `json:"player_nickname_update"`
-				TeamName                string `json:"team_name"`
-				TeamNameUpdate          string `json:"team_name_update"`
-				TradeBlockPn            string `json:"trade_block_pn"`
-				TransactionCommissioner string `json:"transaction_commissioner"`
-				TransactionFreeAgent    string `json:"transaction_free_agent"`
-				TransactionTrade        string `json:"transaction_trade"`
-				TransactionWaiver       string `json:"transaction_waiver"`
-				UserMessagePn           string `json:"user_message_pn"`
-			}{
+			Metadata: LeagueUserMetadata{
 				TeamName: "Team 2",
 			},
 		},
@@ -357,23 +277,7 @@ func TestGetFantasyInfoDefaultTeamName(t *testing.T) {
 		{
 			UserID:      "1",
 			DisplayName: "User 1",
-			Metadata: struct {
-				AllowPn                 string `json:"allow_pn"`
-				AllowSms                string `json:"allow_sms"`
-				Avatar                  string `json:"avatar"`
-				MascotMessage           string `json:"mascot_message"`
-				MentionPn               string `json:"mention_pn"`
-				PlayerLikePn            string `json:"player_like_pn"`
-				PlayerNicknameUpdate    string `json:"player_nickname_update"`
-				TeamName                string `json:"team_name"`
-				TeamNameUpdate          string `json:"team_name_update"`
-				TradeBlockPn            string `json:"trade_block_pn"`
-				TransactionCommissioner string `json:"transaction_commissioner"`
-				TransactionFreeAgent    string `json:"transaction_free_agent"`
-				TransactionTrade        string `json:"transaction_trade"`
-				TransactionWaiver       string `json:"transaction_waiver"`
-				UserMessagePn           string `json:"user_message_pn"`
-			}{},
+			Metadata:    LeagueUserMetadata{},
 		},
 	}
 
@@ -442,5 +346,72 @@ func TestGetFantasyInfoDefaultTeamName(t *testing.T) {
 
 	if matchups[0].Teamname1 != "Team User 1" {
 		t.Errorf("Expected default team name 'Team User 1', got '%s'", matchups[0].Teamname1)
+	}
+}
+
+func TestMatchupAndScoreboardOrder(t *testing.T) {
+	users := []byte(`[
+		{"user_id":"1","display_name":"Late","metadata":{"team_name":"Late A"}},
+		{"user_id":"2","display_name":"Late Two","metadata":{"team_name":"Late B"}},
+		{"user_id":"3","display_name":"Early","metadata":{"team_name":"Early A"}},
+		{"user_id":"4","display_name":"Early Two","metadata":{"team_name":"Early B"}}
+	]`)
+	rosters := []byte(`[
+		{"roster_id":1,"owner_id":"1","settings":{"wins":1,"losses":0}},
+		{"roster_id":2,"owner_id":"2","settings":{"wins":0,"losses":1}},
+		{"roster_id":3,"owner_id":"3","settings":{"wins":2,"losses":0}},
+		{"roster_id":4,"owner_id":"4","settings":{"wins":0,"losses":2}}
+	]`)
+	games := []byte(`[
+		{"matchup_id":2,"roster_id":1,"points":10},
+		{"matchup_id":2,"roster_id":2,"points":20},
+		{"matchup_id":1,"roster_id":3,"points":30},
+		{"matchup_id":1,"roster_id":4,"points":40}
+	]`)
+
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/v1/league/123/users":
+			w.Write(users)
+		case "/v1/league/123/rosters":
+			w.Write(rosters)
+		case "/v1/league/123/matchups/1":
+			w.Write(games)
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	matchups, err := client.GetTeamMatchups(context.Background(), "123", 1)
+	if err != nil {
+		t.Fatalf("Expected no error, got %v", err)
+	}
+	if len(matchups) != 2 {
+		t.Fatalf("Expected 2 matchups, got %d", len(matchups))
+	}
+	if matchups[0].Teamname1 != "Early A" || matchups[0].Teamname2 != "Early B" {
+		t.Errorf("Expected first matchup Early A vs Early B, got %s vs %s", matchups[0].Teamname1, matchups[0].Teamname2)
+	}
+	if matchups[1].Teamname1 != "Late A" || matchups[1].Teamname2 != "Late B" {
+		t.Errorf("Expected second matchup Late A vs Late B, got %s vs %s", matchups[1].Teamname1, matchups[1].Teamname2)
+	}
+
+	scoreboards, err := client.GetScoreboards(context.Background(), "123", 1)
+	if err != nil {
+		t.Fatalf("Expected no error, got %v", err)
+	}
+	if len(scoreboards) != 2 {
+		t.Fatalf("Expected 2 scoreboards, got %d", len(scoreboards))
+	}
+	if scoreboards[0].Teamname1 != "Early A" || scoreboards[0].Points1 != 30 {
+		t.Errorf("Expected first scoreboard Early A with 30 points, got %s %.1f", scoreboards[0].Teamname1, scoreboards[0].Points1)
+	}
+	if scoreboards[1].Teamname1 != "Late A" || scoreboards[1].Points1 != 10 {
+		t.Errorf("Expected second scoreboard Late A with 10 points, got %s %.1f", scoreboards[1].Teamname1, scoreboards[1].Points1)
 	}
 }

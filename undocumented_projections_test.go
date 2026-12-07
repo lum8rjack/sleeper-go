@@ -23,62 +23,7 @@ func TestGetNflProjections(t *testing.T) {
 			Company:    "sleeper",
 			Opponent:   "PIT",
 			Category:   "projection",
-			Stats: struct {
-				AdpDdPpr       float64 `json:"adp_dd_ppr"`
-				BlkKick        float64 `json:"blk_kick"`
-				BonusRecWr     float64 `json:"bonus_rec_wr"`
-				CmpPct         float64 `json:"cmp_pct"`
-				DefFumTd       float64 `json:"def_fum_td"`
-				DefKrYd        float64 `json:"def_kr_yd"`
-				DefPrYd        float64 `json:"def_pr_yd"`
-				DefTd          float64 `json:"def_td"`
-				Ff             float64 `json:"ff"`
-				Fum            float64 `json:"fum"`
-				FumLost        float64 `json:"fum_lost"`
-				FumRec         float64 `json:"fum_rec"`
-				Gp             float64 `json:"gp"`
-				Int            float64 `json:"int"`
-				Pass2Pt        float64 `json:"pass_2pt"`
-				PassAtt        float64 `json:"pass_att"`
-				PassCmp        float64 `json:"pass_cmp"`
-				PassCmp40P     float64 `json:"pass_cmp_40p"`
-				PassFd         float64 `json:"pass_fd"`
-				PassInc        float64 `json:"pass_inc"`
-				PassInt        float64 `json:"pass_int"`
-				PassIntTd      float64 `json:"pass_int_td"`
-				PassSack       float64 `json:"pass_sack"`
-				PassTd         float64 `json:"pass_td"`
-				PassTd40P      float64 `json:"pass_td_40p"`
-				PassYd         float64 `json:"pass_yd"`
-				PosAdpDdPpr    float64 `json:"pos_adp_dd_ppr"`
-				Pr             float64 `json:"pr"`
-				PrYd           float64 `json:"pr_yd"`
-				PtsAllow       float64 `json:"pts_allow"`
-				PtsAllow2127   float64 `json:"pts_allow_21_27"`
-				PtsHalfPpr     float64 `json:"pts_half_ppr"`
-				PtsPpr         float64 `json:"pts_ppr"`
-				PtsStd         float64 `json:"pts_std"`
-				Rec            float64 `json:"rec"`
-				Rec04          float64 `json:"rec_0_4"`
-				Rec1019        float64 `json:"rec_10_19"`
-				Rec2029        float64 `json:"rec_20_29"`
-				Rec3039        float64 `json:"rec_30_39"`
-				Rec40P         float64 `json:"rec_40p"`
-				Rec59          float64 `json:"rec_5_9"`
-				RecFd          float64 `json:"rec_fd"`
-				RecTd          float64 `json:"rec_td"`
-				RecTgt         float64 `json:"rec_tgt"`
-				RecYd          float64 `json:"rec_yd"`
-				RushAtt        float64 `json:"rush_att"`
-				RushFd         float64 `json:"rush_fd"`
-				RushTd         float64 `json:"rush_td"`
-				RushYd         float64 `json:"rush_yd"`
-				Sack           float64 `json:"sack"`
-				Safe           float64 `json:"safe"`
-				TklLoss        float64 `json:"tkl_loss"`
-				YdsAllow       float64 `json:"yds_allow"`
-				YdsAllow300349 float64 `json:"yds_allow_300_349"`
-			}{
+			Stats: ProjectionStats{
 				PassYd:  250.5,
 				PassTd:  2.0,
 				PassInt: 0.5,
@@ -102,62 +47,7 @@ func TestGetNflProjections(t *testing.T) {
 			Company:    "sleeper",
 			Opponent:   "SF",
 			Category:   "projection",
-			Stats: struct {
-				AdpDdPpr       float64 `json:"adp_dd_ppr"`
-				BlkKick        float64 `json:"blk_kick"`
-				BonusRecWr     float64 `json:"bonus_rec_wr"`
-				CmpPct         float64 `json:"cmp_pct"`
-				DefFumTd       float64 `json:"def_fum_td"`
-				DefKrYd        float64 `json:"def_kr_yd"`
-				DefPrYd        float64 `json:"def_pr_yd"`
-				DefTd          float64 `json:"def_td"`
-				Ff             float64 `json:"ff"`
-				Fum            float64 `json:"fum"`
-				FumLost        float64 `json:"fum_lost"`
-				FumRec         float64 `json:"fum_rec"`
-				Gp             float64 `json:"gp"`
-				Int            float64 `json:"int"`
-				Pass2Pt        float64 `json:"pass_2pt"`
-				PassAtt        float64 `json:"pass_att"`
-				PassCmp        float64 `json:"pass_cmp"`
-				PassCmp40P     float64 `json:"pass_cmp_40p"`
-				PassFd         float64 `json:"pass_fd"`
-				PassInc        float64 `json:"pass_inc"`
-				PassInt        float64 `json:"pass_int"`
-				PassIntTd      float64 `json:"pass_int_td"`
-				PassSack       float64 `json:"pass_sack"`
-				PassTd         float64 `json:"pass_td"`
-				PassTd40P      float64 `json:"pass_td_40p"`
-				PassYd         float64 `json:"pass_yd"`
-				PosAdpDdPpr    float64 `json:"pos_adp_dd_ppr"`
-				Pr             float64 `json:"pr"`
-				PrYd           float64 `json:"pr_yd"`
-				PtsAllow       float64 `json:"pts_allow"`
-				PtsAllow2127   float64 `json:"pts_allow_21_27"`
-				PtsHalfPpr     float64 `json:"pts_half_ppr"`
-				PtsPpr         float64 `json:"pts_ppr"`
-				PtsStd         float64 `json:"pts_std"`
-				Rec            float64 `json:"rec"`
-				Rec04          float64 `json:"rec_0_4"`
-				Rec1019        float64 `json:"rec_10_19"`
-				Rec2029        float64 `json:"rec_20_29"`
-				Rec3039        float64 `json:"rec_30_39"`
-				Rec40P         float64 `json:"rec_40p"`
-				Rec59          float64 `json:"rec_5_9"`
-				RecFd          float64 `json:"rec_fd"`
-				RecTd          float64 `json:"rec_td"`
-				RecTgt         float64 `json:"rec_tgt"`
-				RecYd          float64 `json:"rec_yd"`
-				RushAtt        float64 `json:"rush_att"`
-				RushFd         float64 `json:"rush_fd"`
-				RushTd         float64 `json:"rush_td"`
-				RushYd         float64 `json:"rush_yd"`
-				Sack           float64 `json:"sack"`
-				Safe           float64 `json:"safe"`
-				TklLoss        float64 `json:"tkl_loss"`
-				YdsAllow       float64 `json:"yds_allow"`
-				YdsAllow300349 float64 `json:"yds_allow_300_349"`
-			}{
+			Stats: ProjectionStats{
 				RushYd: 100.0,
 				RushTd: 1.0,
 				Rec:    3.0,
@@ -183,6 +73,17 @@ func TestGetNflProjections(t *testing.T) {
 		if r.URL.Query().Get("season_type") != "regular" {
 			t.Errorf("Expected season_type regular, got %s", r.URL.Query().Get("season_type"))
 		}
+		gotPositions := r.URL.Query()["position[]"]
+		wantPositions := []string{"FLEX", "K", "QB", "RB", "TE", "WR", "DEF"}
+		if len(gotPositions) != len(wantPositions) {
+			t.Errorf("Expected positions %v, got %v", wantPositions, gotPositions)
+		}
+		for i, position := range wantPositions {
+			if i >= len(gotPositions) || gotPositions[i] != position {
+				t.Errorf("Expected positions %v, got %v", wantPositions, gotPositions)
+				break
+			}
+		}
 		w.WriteHeader(http.StatusOK)
 		w.Write(mockData)
 	}))
@@ -194,7 +95,7 @@ func TestGetNflProjections(t *testing.T) {
 	})
 
 	// Test successful request
-	projections, err := client.GetNflProjections(context.Background(), 2023, 1)
+	projections, err := client.GetNflProjections(context.Background(), 2023, 1, SeasonRegular)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -240,7 +141,7 @@ func TestGetNflProjectionsError(t *testing.T) {
 	})
 
 	// Test error response
-	_, err := client.GetNflProjections(context.Background(), 2023, 1)
+	_, err := client.GetNflProjections(context.Background(), 2023, 1, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -260,7 +161,7 @@ func TestGetNflProjectionsInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetNflProjections(context.Background(), 2023, 1)
+	_, err := client.GetNflProjections(context.Background(), 2023, 1, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -280,7 +181,7 @@ func TestGetNflProjectionsEmptyResponse(t *testing.T) {
 	})
 
 	// Test empty response
-	projections, err := client.GetNflProjections(context.Background(), 2023, 1)
+	projections, err := client.GetNflProjections(context.Background(), 2023, 1, SeasonRegular)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -288,5 +189,40 @@ func TestGetNflProjectionsEmptyResponse(t *testing.T) {
 	// Verify empty projections
 	if len(projections) != 0 {
 		t.Errorf("Expected empty projections, got %d projections", len(projections))
+	}
+}
+
+func TestGetNflProjectionsPostseason(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/projections/nfl/2023/1" {
+			t.Errorf("Expected path /projections/nfl/2023/1, got %s", r.URL.Path)
+		}
+		if r.URL.Query().Get("season_type") != "post" {
+			t.Errorf("Expected season_type post, got %s", r.URL.Query().Get("season_type"))
+		}
+		if len(r.URL.Query()["position[]"]) != 7 {
+			t.Errorf("Expected 7 positions, got %v", r.URL.Query()["position[]"])
+		}
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("[]"))
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetNflProjections(context.Background(), 2023, 1, SeasonPost)
+	if err != nil {
+		t.Fatalf("Expected no error, got %v", err)
+	}
+}
+
+func TestGetNflProjectionsInvalidSeason(t *testing.T) {
+	client := NewClient()
+
+	_, err := client.GetNflProjections(context.Background(), 2023, 1, SeasonType("pre"))
+	if err == nil {
+		t.Error("Expected error for invalid season type, got nil")
 	}
 }

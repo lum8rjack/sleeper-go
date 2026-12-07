@@ -37,7 +37,7 @@ TOBOT (Team name: Saving Matt Ryan)
 ...
 ```
 
-Every client call takes a `context.Context`. A non-200 response is returned as an `APIError`, which includes the HTTP status code.
+Every client call takes a `context.Context`. A non-200 response is returned as an `APIError`, which includes the HTTP status code. `ClientOptions.AvatarURL` overrides the avatar CDN base. Leave it empty to use `https://sleepercdn.com/avatars`.
 
 ## Custom Methods
 
@@ -117,7 +117,7 @@ The following table shows the implementation status of all known Sleeper API end
 | Drafts         | `GetDraftTradedPicks(ctx context.Context, draftID string)`                                    | Get all traded picks in a draft                                             | ✅          |
 | Players        | `GetAllPlayers(ctx context.Context, sport string)`                                            | Get all players for a sport (large response, use sparingly)                 | ✅          |
 | Players        | `GetTrendingPlayers(ctx context.Context, sport string, trendingType string, hours int, limit int)`    | Get trending players with optional lookback hours and limit                 | ✅          |
-| Undocumented   | `GetNflProjections(ctx context.Context, year int, week int)`                                  | Get player projections for a specific NFL season and week                   | ✅          |
+| Undocumented   | `GetNflProjections(ctx context.Context, year int, week int, seasonType SeasonType)`           | Get projections for every position in a regular season or postseason        | ✅          |
 | Undocumented   | `GetNflPlayerSeasonStats(ctx context.Context, playerID string, year int, seasonType SeasonType)` | Get season stats for a specific NFL player                                  | ✅          |
 | Undocumented   | `GetNflPlayer(ctx context.Context, playerID string)`                                          | Get detailed information for a specific NFL player                          | ✅          |
 | Undocumented   | `GetNflPlayerResearch(ctx context.Context, year int, week int, seasonType SeasonType)`        | Get player research data (ownership, start rates) for a specific week       | ✅          |

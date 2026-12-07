@@ -17,29 +17,7 @@ func TestGetDraftsForUser(t *testing.T) {
 			Sport:    "nfl",
 			Season:   "2023",
 			Status:   "complete",
-			Settings: struct {
-				AlphaSort             int `json:"alpha_sort"`
-				AutopauseEnabled      int `json:"autopause_enabled"`
-				AutopauseEndTime      int `json:"autopause_end_time"`
-				AutopauseStartTime    int `json:"autopause_start_time"`
-				Autostart             int `json:"autostart"`
-				CPUAutopick           int `json:"cpu_autopick"`
-				EnforcePositionLimits int `json:"enforce_position_limits"`
-				NominationTimer       int `json:"nomination_timer"`
-				PickTimer             int `json:"pick_timer"`
-				PlayerType            int `json:"player_type"`
-				ReversalRound         int `json:"reversal_round"`
-				Rounds                int `json:"rounds"`
-				SlotsBn               int `json:"slots_bn"`
-				SlotsDef              int `json:"slots_def"`
-				SlotsFlex             int `json:"slots_flex"`
-				SlotsK                int `json:"slots_k"`
-				SlotsQb               int `json:"slots_qb"`
-				SlotsRb               int `json:"slots_rb"`
-				SlotsTe               int `json:"slots_te"`
-				SlotsWr               int `json:"slots_wr"`
-				Teams                 int `json:"teams"`
-			}{
+			Settings: DraftSettings{
 				Rounds: 15,
 				Teams:  12,
 			},
@@ -139,11 +117,7 @@ func TestGetDraft(t *testing.T) {
 		Sport:    "nfl",
 		Season:   "2023",
 		Status:   "complete",
-		Metadata: struct {
-			Description string `json:"description"`
-			Name        string `json:"name"`
-			ScoringType string `json:"scoring_type"`
-		}{
+		Metadata: DraftMetadata{
 			Name: "Test Draft",
 		},
 	}
@@ -191,19 +165,7 @@ func TestGetAllDraftPicks(t *testing.T) {
 			RosterID: 1,
 			PlayerID: "player1",
 			PickNo:   1,
-			Metadata: struct {
-				YearsExp     string `json:"years_exp"`
-				Team         string `json:"team"`
-				Status       string `json:"status"`
-				Sport        string `json:"sport"`
-				Position     string `json:"position"`
-				PlayerID     string `json:"player_id"`
-				Number       string `json:"number"`
-				NewsUpdated  string `json:"news_updated"`
-				LastName     string `json:"last_name"`
-				InjuryStatus string `json:"injury_status"`
-				FirstName    string `json:"first_name"`
-			}{
+			Metadata: DraftPlayerMetadata{
 				Position: "QB",
 				Team:     "SF",
 			},

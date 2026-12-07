@@ -2,7 +2,6 @@ package sleeper
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 )
 
@@ -47,12 +46,5 @@ func (c *Client) GetUserByID(ctx context.Context, userID string) (User, error) {
 func (c *Client) getUser(ctx context.Context, url string) (User, error) {
 	user := User{}
 
-	data, err := c.getRequest(ctx, url)
-	if err != nil {
-		return user, err
-	}
-
-	err = json.Unmarshal(data, &user)
-
-	return user, err
+	return user, c.getJSON(ctx, url, &user)
 }

@@ -67,45 +67,7 @@ func TestGetLeague(t *testing.T) {
 		Name:     "Test League",
 		Sport:    "nfl",
 		Season:   "2023",
-		Settings: struct {
-			BenchLock                int `json:"bench_lock"`
-			CapacityOverride         int `json:"capacity_override"`
-			CommissionerDirectInvite int `json:"commissioner_direct_invite"`
-			DailyWaivers             int `json:"daily_waivers"`
-			DailyWaiversHour         int `json:"daily_waivers_hour"`
-			DisableAdds              int `json:"disable_adds"`
-			DraftRounds              int `json:"draft_rounds"`
-			LeagueAverageMatch       int `json:"league_average_match"`
-			Leg                      int `json:"leg"`
-			MaxKeepers               int `json:"max_keepers"`
-			NumTeams                 int `json:"num_teams"`
-			OffseasonAdds            int `json:"offseason_adds"`
-			PickTrading              int `json:"pick_trading"`
-			PlayoffRoundType         int `json:"playoff_round_type"`
-			PlayoffSeedType          int `json:"playoff_seed_type"`
-			PlayoffTeams             int `json:"playoff_teams"`
-			PlayoffType              int `json:"playoff_type"`
-			PlayoffWeekStart         int `json:"playoff_week_start"`
-			ReserveAllowCov          int `json:"reserve_allow_cov"`
-			ReserveAllowDnr          int `json:"reserve_allow_dnr"`
-			ReserveAllowDoubtful     int `json:"reserve_allow_doubtful"`
-			ReserveAllowNa           int `json:"reserve_allow_na"`
-			ReserveAllowOut          int `json:"reserve_allow_out"`
-			ReserveAllowSus          int `json:"reserve_allow_sus"`
-			ReserveSlots             int `json:"reserve_slots"`
-			TaxiAllowVets            int `json:"taxi_allow_vets"`
-			TaxiDeadline             int `json:"taxi_deadline"`
-			TaxiSlots                int `json:"taxi_slots"`
-			TaxiYears                int `json:"taxi_years"`
-			TradeDeadline            int `json:"trade_deadline"`
-			TradeReviewDays          int `json:"trade_review_days"`
-			Type                     int `json:"type"`
-			WaiverBidMin             int `json:"waiver_bid_min"`
-			WaiverBudget             int `json:"waiver_budget"`
-			WaiverClearDays          int `json:"waiver_clear_days"`
-			WaiverDayOfWeek          int `json:"waiver_day_of_week"`
-			WaiverType               int `json:"waiver_type"`
-		}{
+		Settings: LeagueSettings{
 			NumTeams: 10,
 		},
 	}
@@ -152,15 +114,7 @@ func TestGetRosters(t *testing.T) {
 			RosterID: 1,
 			OwnerID:  "123",
 			Players:  []string{"player1", "player2"},
-			Settings: struct {
-				Fpts             int `json:"fpts"`
-				Losses           int `json:"losses"`
-				Ties             int `json:"ties"`
-				TotalMoves       int `json:"total_moves"`
-				WaiverBudgetUsed int `json:"waiver_budget_used"`
-				WaiverPosition   int `json:"waiver_position"`
-				Wins             int `json:"wins"`
-			}{
+			Settings: RosterSettings{
 				Wins:   5,
 				Losses: 2,
 			},

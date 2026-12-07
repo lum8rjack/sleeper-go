@@ -20,8 +20,9 @@ func TestGetAvatar(t *testing.T) {
 	}))
 	defer ts.Close()
 
-	client := NewClient()
-	client.avatarURL = ts.URL
+	client := NewClientWithOptions(ClientOptions{
+		AvatarURL: ts.URL,
+	})
 
 	got, err := client.GetAvatar(context.Background(), "abc123")
 	if err != nil {
@@ -44,8 +45,9 @@ func TestGetAvatarThumbnail(t *testing.T) {
 	}))
 	defer ts.Close()
 
-	client := NewClient()
-	client.avatarURL = ts.URL
+	client := NewClientWithOptions(ClientOptions{
+		AvatarURL: ts.URL,
+	})
 
 	got, err := client.GetAvatarThumbnail(context.Background(), "abc123")
 	if err != nil {
@@ -62,8 +64,9 @@ func TestGetAvatarError(t *testing.T) {
 	}))
 	defer ts.Close()
 
-	client := NewClient()
-	client.avatarURL = ts.URL
+	client := NewClientWithOptions(ClientOptions{
+		AvatarURL: ts.URL,
+	})
 
 	_, err := client.GetAvatar(context.Background(), "missing")
 	if err == nil {
@@ -77,8 +80,9 @@ func TestGetAvatarThumbnailError(t *testing.T) {
 	}))
 	defer ts.Close()
 
-	client := NewClient()
-	client.avatarURL = ts.URL
+	client := NewClientWithOptions(ClientOptions{
+		AvatarURL: ts.URL,
+	})
 
 	_, err := client.GetAvatarThumbnail(context.Background(), "missing")
 	if err == nil {

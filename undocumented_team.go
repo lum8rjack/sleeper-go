@@ -2,7 +2,6 @@ package sleeper
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 )
 
@@ -41,12 +40,5 @@ func (c *Client) GetNflTeamDepthChart(ctx context.Context, team string) (TeamDep
 
 	url := fmt.Sprintf("%s/players/nfl/%s/depth_chart", c.sleeperURL, team)
 
-	data, err := c.getRequest(ctx, url)
-	if err != nil {
-		return tdc, err
-	}
-
-	err = json.Unmarshal(data, &tdc)
-
-	return tdc, err
+	return tdc, c.getJSON(ctx, url, &tdc)
 }

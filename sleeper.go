@@ -8,6 +8,8 @@ package sleeper
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -55,9 +57,10 @@ type Client struct {
 	limiter    *rate.Limiter
 }
 
-// ClientOption is a function that modifies a Client.
+// ClientOptions configures a Client. Zero values keep the defaults.
 type ClientOptions struct {
 	BaseURL   string
+	AvatarURL string // Avatar CDN base, including /avatars. Empty uses https://sleepercdn.com/avatars.
 	Timeout   time.Duration
 	RateLimit float64 // Rate limit in requests per second
 }
@@ -94,6 +97,10 @@ func NewClientWithOptions(opts ClientOptions) Client {
 	// Set the base URL for the Sleeper API
 	if opts.BaseURL != "" {
 		client.sleeperURL = opts.BaseURL
+	}
+
+	if opts.AvatarURL != "" {
+		client.avatarURL = opts.AvatarURL
 	}
 
 	// Set the rate limit for the Sleeper API
@@ -145,4 +152,22 @@ func (c *Client) getRequest(ctx context.Context, url string) ([]byte, error) {
 	}
 
 	return io.ReadAll(resp.Body)
+}
+
+// getJSON performs a GET request and decodes the JSON body into dest.
+func (c *Client) getJSON(ctx context.Context, url string, dest any) error {
+	data, err := c.getRequest(ctx, url)
+	if err != nil {
+		return err
+	}
+	return json.Unmarshal(data, dest)
+}
+
+// validateSeasonYear reports whether Sleeper has data for year.
+// Sleeper only has data from 2009 to the present.
+func validateSeasonYear(year int) error {
+	if year < 2009 || year > time.Now().Year() {
+		return errors.New("invalid year - must be between 2009 and current")
+	}
+	return nil
 }

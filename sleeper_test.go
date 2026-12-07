@@ -64,6 +64,19 @@ func TestNewClientWithOptions(t *testing.T) {
 				sleeperURL: sleeperBaseURL,
 			},
 		},
+		{
+			name: "with custom avatar URL",
+			opts: ClientOptions{
+				AvatarURL: "http://cdn.example/avatars",
+			},
+			expected: Client{
+				httpClient: &http.Client{
+					Timeout: time.Minute,
+				},
+				sleeperURL: sleeperBaseURL,
+				avatarURL:  "http://cdn.example/avatars",
+			},
+		},
 	}
 
 	for _, tt := range tests {
@@ -74,6 +87,13 @@ func TestNewClientWithOptions(t *testing.T) {
 			}
 			if tt.opts.BaseURL != "" && client.sleeperURL != tt.opts.BaseURL {
 				t.Errorf("Expected base URL %s, got %s", tt.opts.BaseURL, client.sleeperURL)
+			}
+			wantAvatar := avatarBaseURL
+			if tt.opts.AvatarURL != "" {
+				wantAvatar = tt.opts.AvatarURL
+			}
+			if client.avatarURL != wantAvatar {
+				t.Errorf("Expected avatar URL %s, got %s", wantAvatar, client.avatarURL)
 			}
 			if tt.opts.RateLimit > 0 {
 				// Test rate limiting by making multiple requests
