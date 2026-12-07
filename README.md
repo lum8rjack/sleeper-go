@@ -118,8 +118,10 @@ The following table shows the implementation status of all known Sleeper API end
 | Undocumented   | `GetNflPlayerSeasonStats(playerID int, year int, postseason bool)`       | Get season stats for a specific NFL player                                  | ✅          |
 | Undocumented   | `GetNflPlayer(playerID int)`                                             | Get detailed information for a specific NFL player                          | ✅          |
 | Undocumented   | `GetNflPlayerResearch(year int, week int, postseason bool)`              | Get player research data (ownership, start rates) for a specific week       | ✅          |
+| Undocumented   | `GetNflPlayerNews(playerID int, limit int)`                              | Get recent news for a specific NFL player                                   | ✅          |
 | Undocumented   | `GetNflTeamDepthChart(team string)`                                      | Get depth chart for a specific NFL team                                     | ✅          |
 | Undocumented   | `GetNflSchedule(year int, postseason bool)`                              | Get NFL schedule for a specific season (regular or postseason)              | ✅          |
+| Undocumented   | `GetNflScores(year int, postseason bool)`                                | Get NFL scores for a specific season (regular or postseason)                | ✅          |
 
 ## License
 

@@ -31,7 +31,7 @@ func TestGetNflPlayer(t *testing.T) {
 
 	// Create test server
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		expectedPath := "/player/nfl/123"
+		expectedPath := "/players/nfl/123"
 		if r.URL.Path != expectedPath {
 			t.Errorf("Expected path %s, got %s", expectedPath, r.URL.Path)
 		}
@@ -409,6 +409,128 @@ func TestGetNflPlayerSeasonStatsInvalidResponse(t *testing.T) {
 
 	// Test invalid JSON response
 	_, err := client.GetNflPlayerSeasonStats(123, 2023, false)
+	if err == nil {
+		t.Error("Expected error for invalid JSON, got nil")
+	}
+}
+
+func TestGetNflPlayerNews(t *testing.T) {
+	// First item omits analysis; second omits url.
+	mockData := []byte(`[
+		{
+			"metadata": {
+				"description": "Completed 25 of 36 passes.",
+				"title": "Goff tops 300 yards",
+				"topic_id": "1431871268998615040",
+				"url": "https://www.fantasypros.com/nfl/news/622800"
+			},
+			"source": "fantasy_pros",
+			"sport": "nfl",
+			"player_id": "3163",
+			"published": 1795747222718,
+			"source_key": "622800"
+		},
+		{
+			"metadata": {
+				"analysis": "Stable quarterback option.",
+				"description": "Goff completed 25 of 36 passes.",
+				"title": "Goff tops 300 yards in Week 12 loss",
+				"topic_id": "1431818407799422976"
+			},
+			"source": "rotowire",
+			"sport": "nfl",
+			"player_id": "3163",
+			"published": 1795734530000,
+			"source_key": "650002"
+		}
+	]`)
+
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		expectedPath := "/players/nfl/3163/news"
+		if r.URL.Path != expectedPath {
+			t.Errorf("Expected path %s, got %s", expectedPath, r.URL.Path)
+		}
+		if r.URL.Query().Get("limit") != "6" {
+			t.Errorf("Expected limit 6, got %s", r.URL.Query().Get("limit"))
+		}
+		w.WriteHeader(http.StatusOK)
+		w.Write(mockData)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	news, err := client.GetNflPlayerNews(3163, 6)
+	if err != nil {
+		t.Fatalf("Expected no error, got %v", err)
+	}
+	if len(news) != 2 {
+		t.Fatalf("Expected 2 news items, got %d", len(news))
+	}
+
+	if news[0].Metadata.Title != "Goff tops 300 yards" {
+		t.Errorf("Expected title %q, got %q", "Goff tops 300 yards", news[0].Metadata.Title)
+	}
+	if news[0].Metadata.Analysis != "" {
+		t.Errorf("Expected empty analysis, got %q", news[0].Metadata.Analysis)
+	}
+	if news[0].Metadata.URL != "https://www.fantasypros.com/nfl/news/622800" {
+		t.Errorf("Expected url, got %q", news[0].Metadata.URL)
+	}
+	if news[0].Source != "fantasy_pros" {
+		t.Errorf("Expected source fantasy_pros, got %s", news[0].Source)
+	}
+	if news[0].PlayerID != "3163" {
+		t.Errorf("Expected player_id 3163, got %s", news[0].PlayerID)
+	}
+	if news[0].Published != 1795747222718 {
+		t.Errorf("Expected published 1795747222718, got %d", news[0].Published)
+	}
+	if news[0].SourceKey != "622800" {
+		t.Errorf("Expected source_key 622800, got %s", news[0].SourceKey)
+	}
+
+	if news[1].Metadata.Analysis != "Stable quarterback option." {
+		t.Errorf("Expected analysis, got %q", news[1].Metadata.Analysis)
+	}
+	if news[1].Metadata.URL != "" {
+		t.Errorf("Expected empty url, got %q", news[1].Metadata.URL)
+	}
+	if news[1].Source != "rotowire" {
+		t.Errorf("Expected source rotowire, got %s", news[1].Source)
+	}
+}
+
+func TestGetNflPlayerNewsError(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetNflPlayerNews(3163, 6)
+	if err == nil {
+		t.Error("Expected error for 404 response, got nil")
+	}
+}
+
+func TestGetNflPlayerNewsInvalidResponse(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("invalid json"))
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetNflPlayerNews(3163, 6)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}

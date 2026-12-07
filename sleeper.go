@@ -35,6 +35,7 @@ var (
 type Client struct {
 	httpClient *http.Client
 	sleeperURL string
+	avatarURL  string
 	limiter    *rate.Limiter
 }
 
@@ -52,6 +53,7 @@ func NewClient() Client {
 			Timeout: time.Minute,
 		},
 		sleeperURL: sleeperBaseURL,
+		avatarURL:  avatarBaseURL,
 		limiter:    rate.NewLimiter(rate.Limit(1000/60), 1), // Default: 1000 req/min, burst 1
 	}
 	return client
@@ -64,6 +66,7 @@ func NewClientWithOptions(opts ClientOptions) Client {
 			Timeout: time.Minute,
 		},
 		sleeperURL: sleeperBaseURL,
+		avatarURL:  avatarBaseURL,
 		limiter:    rate.NewLimiter(rate.Limit(1000/60), 1), // Default: 1000 req/min, burst 1
 	}
 

@@ -13,6 +13,9 @@ func TestNewClient(t *testing.T) {
 	if client.sleeperURL != sleeperBaseURL {
 		t.Errorf("Expected base URL %s, got %s", sleeperBaseURL, client.sleeperURL)
 	}
+	if client.avatarURL != avatarBaseURL {
+		t.Errorf("Expected avatar URL %s, got %s", avatarBaseURL, client.avatarURL)
+	}
 	if client.httpClient.Timeout != time.Minute {
 		t.Errorf("Expected timeout %v, got %v", time.Minute, client.httpClient.Timeout)
 	}

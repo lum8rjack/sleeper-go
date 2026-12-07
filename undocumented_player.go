@@ -148,6 +148,21 @@ type PlayerStats struct {
 	Player       Player `json:"player"`
 }
 
+type PlayerNews struct {
+	Metadata struct {
+		Analysis    string `json:"analysis"`
+		Description string `json:"description"`
+		Title       string `json:"title"`
+		TopicID     string `json:"topic_id"`
+		URL         string `json:"url"`
+	} `json:"metadata"`
+	Source    string `json:"source"`
+	Sport     string `json:"sport"`
+	PlayerID  string `json:"player_id"`
+	Published int64  `json:"published"`
+	SourceKey string `json:"source_key"`
+}
+
 // Get specific NFL player details.
 // (GET `https://api.sleeper.app/players/nfl/<player id>)
 func (c *Client) GetNflPlayer(playerID int) (Player, error) {
@@ -210,4 +225,21 @@ func (c *Client) GetNflPlayerSeasonStats(playerID int, year int, postseason bool
 	err = json.Unmarshal(data, &stats)
 
 	return stats, err
+}
+
+// Get NFL player news
+// `GET https://api.sleeper.app/players/nfl/<player id>/news?limit=<limit>`
+func (c *Client) GetNflPlayerNews(playerID int, limit int) ([]PlayerNews, error) {
+	news := []PlayerNews{}
+
+	url := fmt.Sprintf("%s/players/nfl/%d/news?limit=%d", c.sleeperURL, playerID, limit)
+
+	data, err := c.getRequest(url)
+	if err != nil {
+		return news, err
+	}
+
+	err = json.Unmarshal(data, &news)
+
+	return news, err
 }

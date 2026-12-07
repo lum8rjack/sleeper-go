@@ -375,3 +375,313 @@ func TestGetLeagueInvalidResponse(t *testing.T) {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
 }
+
+func TestGetPlayoffsWinnersBracket(t *testing.T) {
+	mockRounds := []PlayoffRound{
+		{
+			L:  1,
+			M:  1,
+			R:  1,
+			T1: 3,
+			T2: 6,
+			W:  3,
+		},
+	}
+
+	mockData, err := json.Marshal(mockRounds)
+	if err != nil {
+		t.Fatalf("Failed to marshal mock data: %v", err)
+	}
+
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v1/league/123/winners_bracket" {
+			t.Errorf("Expected path /v1/league/123/winners_bracket, got %s", r.URL.Path)
+		}
+		w.WriteHeader(http.StatusOK)
+		w.Write(mockData)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	rounds, err := client.GetPlayoffsWinnersBracket("123")
+	if err != nil {
+		t.Fatalf("Expected no error, got %v", err)
+	}
+	if len(rounds) != 1 {
+		t.Fatalf("Expected 1 round, got %d", len(rounds))
+	}
+	if rounds[0].W != 3 {
+		t.Errorf("Expected winner 3, got %d", rounds[0].W)
+	}
+	if rounds[0].T2 != 6 {
+		t.Errorf("Expected t2 6, got %d", rounds[0].T2)
+	}
+}
+
+func TestGetPlayoffsLosersBracket(t *testing.T) {
+	mockRounds := []PlayoffRound{
+		{
+			L:  1,
+			M:  1,
+			R:  1,
+			T1: 4,
+			T2: 5,
+			W:  5,
+		},
+	}
+
+	mockData, err := json.Marshal(mockRounds)
+	if err != nil {
+		t.Fatalf("Failed to marshal mock data: %v", err)
+	}
+
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v1/league/123/losers_bracket" {
+			t.Errorf("Expected path /v1/league/123/losers_bracket, got %s", r.URL.Path)
+		}
+		w.WriteHeader(http.StatusOK)
+		w.Write(mockData)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	rounds, err := client.GetPlayoffsLosersBracket("123")
+	if err != nil {
+		t.Fatalf("Expected no error, got %v", err)
+	}
+	if len(rounds) != 1 {
+		t.Fatalf("Expected 1 round, got %d", len(rounds))
+	}
+	if rounds[0].W != 5 {
+		t.Errorf("Expected winner 5, got %d", rounds[0].W)
+	}
+}
+
+func TestGetTransactions(t *testing.T) {
+	mockTransactions := []Transaction{
+		{
+			Adds:          map[string]int{"3163": 1},
+			Created:       1700000000000,
+			Status:        "complete",
+			TransactionID: "tx1",
+			Type:          "trade",
+		},
+	}
+
+	mockData, err := json.Marshal(mockTransactions)
+	if err != nil {
+		t.Fatalf("Failed to marshal mock data: %v", err)
+	}
+
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v1/league/123/transactions/1" {
+			t.Errorf("Expected path /v1/league/123/transactions/1, got %s", r.URL.Path)
+		}
+		w.WriteHeader(http.StatusOK)
+		w.Write(mockData)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	transactions, err := client.GetTransactions("123", 1)
+	if err != nil {
+		t.Fatalf("Expected no error, got %v", err)
+	}
+	if len(transactions) != 1 {
+		t.Fatalf("Expected 1 transaction, got %d", len(transactions))
+	}
+	if transactions[0].TransactionID != "tx1" {
+		t.Errorf("Expected transaction ID tx1, got %s", transactions[0].TransactionID)
+	}
+	if transactions[0].Type != "trade" {
+		t.Errorf("Expected type trade, got %s", transactions[0].Type)
+	}
+	if transactions[0].Adds["3163"] != 1 {
+		t.Errorf("Expected add for player 3163 to roster 1, got %d", transactions[0].Adds["3163"])
+	}
+}
+
+func TestGetLeagueTradedPicks(t *testing.T) {
+	mockPicks := []TradedPick{
+		{
+			OwnerID:         1,
+			PreviousOwnerID: 2,
+			Round:           1,
+			RosterID:        1,
+			Season:          "2024",
+		},
+	}
+
+	mockData, err := json.Marshal(mockPicks)
+	if err != nil {
+		t.Fatalf("Failed to marshal mock data: %v", err)
+	}
+
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v1/league/123/traded_picks" {
+			t.Errorf("Expected path /v1/league/123/traded_picks, got %s", r.URL.Path)
+		}
+		w.WriteHeader(http.StatusOK)
+		w.Write(mockData)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	picks, err := client.GetLeagueTradedPicks("123")
+	if err != nil {
+		t.Fatalf("Expected no error, got %v", err)
+	}
+	if len(picks) != 1 {
+		t.Fatalf("Expected 1 traded pick, got %d", len(picks))
+	}
+	if picks[0].Season != "2024" {
+		t.Errorf("Expected season 2024, got %s", picks[0].Season)
+	}
+	if picks[0].PreviousOwnerID != 2 {
+		t.Errorf("Expected previous owner 2, got %d", picks[0].PreviousOwnerID)
+	}
+}
+
+func TestGetPlayoffsWinnersBracketError(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetPlayoffsWinnersBracket("123")
+	if err == nil {
+		t.Error("Expected error for 404 response, got nil")
+	}
+}
+
+func TestGetPlayoffsLosersBracketError(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetPlayoffsLosersBracket("123")
+	if err == nil {
+		t.Error("Expected error for 404 response, got nil")
+	}
+}
+
+func TestGetTransactionsError(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetTransactions("123", 1)
+	if err == nil {
+		t.Error("Expected error for 404 response, got nil")
+	}
+}
+
+func TestGetLeagueTradedPicksError(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetLeagueTradedPicks("123")
+	if err == nil {
+		t.Error("Expected error for 404 response, got nil")
+	}
+}
+
+func TestGetPlayoffsWinnersBracketInvalidResponse(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("invalid json"))
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetPlayoffsWinnersBracket("123")
+	if err == nil {
+		t.Error("Expected error for invalid JSON, got nil")
+	}
+}
+
+func TestGetPlayoffsLosersBracketInvalidResponse(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("invalid json"))
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetPlayoffsLosersBracket("123")
+	if err == nil {
+		t.Error("Expected error for invalid JSON, got nil")
+	}
+}
+
+func TestGetTransactionsInvalidResponse(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("invalid json"))
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetTransactions("123", 1)
+	if err == nil {
+		t.Error("Expected error for invalid JSON, got nil")
+	}
+}
+
+func TestGetLeagueTradedPicksInvalidResponse(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("invalid json"))
+	}))
+	defer ts.Close()
+
+	client := NewClientWithOptions(ClientOptions{
+		BaseURL: ts.URL,
+	})
+
+	_, err := client.GetLeagueTradedPicks("123")
+	if err == nil {
+		t.Error("Expected error for invalid JSON, got nil")
+	}
+}
