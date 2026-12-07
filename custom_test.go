@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -149,7 +150,7 @@ func TestGetTeamMatchups(t *testing.T) {
 	})
 
 	// Test successful request
-	matchups, err := client.GetTeamMatchups("123", 1)
+	matchups, err := client.GetTeamMatchups(context.Background(), "123", 1)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -289,7 +290,7 @@ func TestGetScoreboards(t *testing.T) {
 	})
 
 	// Test successful request
-	scoreboards, err := client.GetScoreboards("123", 1)
+	scoreboards, err := client.GetScoreboards(context.Background(), "123", 1)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -324,7 +325,7 @@ func TestGetFantasyInfoError(t *testing.T) {
 	})
 
 	// Test league not found
-	_, err := client.GetTeamMatchups("nonexistent", 1)
+	_, err := client.GetTeamMatchups(context.Background(), "nonexistent", 1)
 	if err == nil {
 		t.Error("Expected error for nonexistent league, got nil")
 	}
@@ -344,7 +345,7 @@ func TestGetFantasyInfoInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetTeamMatchups("123", 1)
+	_, err := client.GetTeamMatchups(context.Background(), "123", 1)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -434,7 +435,7 @@ func TestGetFantasyInfoDefaultTeamName(t *testing.T) {
 	})
 
 	// Test default team name
-	matchups, err := client.GetTeamMatchups("123", 1)
+	matchups, err := client.GetTeamMatchups(context.Background(), "123", 1)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}

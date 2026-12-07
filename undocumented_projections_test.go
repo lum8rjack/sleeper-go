@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -193,7 +194,7 @@ func TestGetNflProjections(t *testing.T) {
 	})
 
 	// Test successful request
-	projections, err := client.GetNflProjections(2023, 1)
+	projections, err := client.GetNflProjections(context.Background(), 2023, 1)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -239,7 +240,7 @@ func TestGetNflProjectionsError(t *testing.T) {
 	})
 
 	// Test error response
-	_, err := client.GetNflProjections(2023, 1)
+	_, err := client.GetNflProjections(context.Background(), 2023, 1)
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -259,7 +260,7 @@ func TestGetNflProjectionsInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetNflProjections(2023, 1)
+	_, err := client.GetNflProjections(context.Background(), 2023, 1)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -279,7 +280,7 @@ func TestGetNflProjectionsEmptyResponse(t *testing.T) {
 	})
 
 	// Test empty response
-	projections, err := client.GetNflProjections(2023, 1)
+	projections, err := client.GetNflProjections(context.Background(), 2023, 1)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}

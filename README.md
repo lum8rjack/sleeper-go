@@ -8,6 +8,7 @@ Example code that gets the users for the specified league and outputs their disp
 package main
 
 import (
+	"context"
 	"fmt"
 	"log"
 
@@ -18,7 +19,7 @@ func main() {
     leagueID := "123456789012345678" // Fake league Id
 	botClient := sleeper.NewClient()
 
-	leagueUsers, err := botClient.GetLeagueUsers(leagueID)
+	leagueUsers, err := botClient.GetLeagueUsers(context.Background(), leagueID)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -35,6 +36,8 @@ Sample output:
 TOBOT (Team name: Saving Matt Ryan)
 ...
 ```
+
+Every client call takes a `context.Context`. A non-200 response is returned as an `APIError`, which includes the HTTP status code.
 
 ## Custom Methods
 
@@ -53,7 +56,7 @@ type TeamMatchup struct {
 	Team2Wins   int
 }
 
-func (c *Client) GetTeamMatchups(leagueID string, week int) ([]TeamMatchup, error)
+func (c *Client) GetTeamMatchups(ctx context.Context, leagueID string, week int) ([]TeamMatchup, error)
 ```
 
 ### GetScoreboards
@@ -67,7 +70,7 @@ type Scoreboard struct {
 	Points2   float32 `json:"points_2"`
 }
 
-func (c *Client) GetScoreboards(leagueID string, week int) ([]Scoreboard, error)
+func (c *Client) GetScoreboards(ctx context.Context, leagueID string, week int) ([]Scoreboard, error)
 ```
 
 ### Players
@@ -78,10 +81,10 @@ With this in mind, I have created additional methods to save the players informa
 
 ```go
 // Get all players - use this sparingly
-func (c *Client) GetAllPlayers(sport string) (Players, error)
+func (c *Client) GetAllPlayers(ctx context.Context, sport string) (Players, error)
 
 // Get all players and save the details to a file
-func (c *Client) SaveAllPlayers(sport string, file string) (bool, error)
+func (c *Client) SaveAllPlayers(ctx context.Context, sport string, file string) (bool, error)
 
 // Get all players from a saved file
 func GetAllPlayers(file string) (Players, error)
@@ -93,35 +96,35 @@ The following table shows the implementation status of all known Sleeper API end
 
 | Category       | Function                                                                 | Description                                                                 | Implemented |
 |----------------|--------------------------------------------------------------------------|-----------------------------------------------------------------------------|-------------|
-| User           | `GetUserByUsername(username string)`                                     | Get user details by username                                                | ✅          |
-| User           | `GetUserByID(userID string)`                                             | Get user details by user ID                                                 | ✅          |
-| Avatars        | `GetAvatar(avatarID string)`                                             | Get full-size avatar image                                                  | ✅          |
-| Avatars        | `GetAvatarThumbnail(avatarID string)`                                    | Get thumbnail avatar image                                                  | ✅          |
-| Leagues        | `GetAllLeaguesForUser(userID string, sport string, season int)`           | Get all leagues a user is in for a specific sport and season                | ✅          |
-| Leagues        | `GetLeague(leagueID string)`                                             | Get details of a specific league                                            | ✅          |
-| Leagues        | `GetRosters(leagueID string)`                                            | Get all rosters in a league                                                 | ✅          |
-| Leagues        | `GetLeagueUsers(leagueID string)`                                        | Get all users in a league                                                   | ✅          |
-| Leagues        | `GetMatchups(leagueID string, week int)`                                 | Get all matchups for a specific week in a league                            | ✅          |
-| Leagues        | `GetPlayoffsWinnersBracket(leagueID string)`                             | Get the winners bracket for league playoffs                                 | ✅          |
-| Leagues        | `GetPlayoffsLosersBracket(leagueID string)`                              | Get the losers bracket for league playoffs                                  | ✅          |
-| Leagues        | `GetTransactions(leagueID string, round int)`                            | Get all transactions for a specific round in a league                       | ✅          |
-| Leagues        | `GetTradedPicks(leagueID string)`                                        | Get all traded draft picks in a league                                      | ✅          |
-| Leagues        | `GetSportState(sport string)`                                            | Get current state of a sport (season, week, etc.)                           | ✅          |
-| Drafts         | `GetDraftsForUser(userID string, sport string, season int)`              | Get all drafts a user is in for a specific sport and season                 | ✅          |
-| Drafts         | `GetDraftsForLeague(leagueID string)`                                    | Get all drafts in a league                                                  | ✅          |
-| Drafts         | `GetDraft(draftID string)`                                               | Get details of a specific draft                                             | ✅          |
-| Drafts         | `GetAllDraftPicks(draftID string)`                                       | Get all picks in a draft                                                    | ✅          |
-| Drafts         | `GetDraftTradedPicks(draftID string)`                                    | Get all traded picks in a draft                                             | ✅          |
-| Players        | `GetAllPlayers(sport string)`                                            | Get all players for a sport (large response, use sparingly)                 | ✅          |
-| Players        | `GetTrendingPlayers(sport string, type string, hours int, limit int)`    | Get trending players with optional lookback hours and limit                 | ✅          |
-| Undocumented   | `GetNflProjections(year int, week int)`                                  | Get player projections for a specific NFL season and week                   | ✅          |
-| Undocumented   | `GetNflPlayerSeasonStats(playerID string, year int, seasonType SeasonType)` | Get season stats for a specific NFL player                                  | ✅          |
-| Undocumented   | `GetNflPlayer(playerID string)`                                          | Get detailed information for a specific NFL player                          | ✅          |
-| Undocumented   | `GetNflPlayerResearch(year int, week int, seasonType SeasonType)`        | Get player research data (ownership, start rates) for a specific week       | ✅          |
-| Undocumented   | `GetNflPlayerNews(playerID string, limit int)`                           | Get recent news for a specific NFL player                                   | ✅          |
-| Undocumented   | `GetNflTeamDepthChart(team string)`                                      | Get depth chart for a specific NFL team                                     | ✅          |
-| Undocumented   | `GetNflSchedule(year int, seasonType SeasonType)`                        | Get NFL schedule for a regular season or postseason                         | ✅          |
-| Undocumented   | `GetNflScores(year int, seasonType SeasonType)`                          | Get NFL scores for a regular season or postseason                           | ✅          |
+| User           | `GetUserByUsername(ctx context.Context, username string)`                                     | Get user details by username                                                | ✅          |
+| User           | `GetUserByID(ctx context.Context, userID string)`                                             | Get user details by user ID                                                 | ✅          |
+| Avatars        | `GetAvatar(ctx context.Context, avatarID string)`                                             | Get full-size avatar image                                                  | ✅          |
+| Avatars        | `GetAvatarThumbnail(ctx context.Context, avatarID string)`                                    | Get thumbnail avatar image                                                  | ✅          |
+| Leagues        | `GetAllLeaguesForUser(ctx context.Context, userID string, sport string, season int)`           | Get all leagues a user is in for a specific sport and season                | ✅          |
+| Leagues        | `GetLeague(ctx context.Context, leagueID string)`                                             | Get details of a specific league                                            | ✅          |
+| Leagues        | `GetRosters(ctx context.Context, leagueID string)`                                            | Get all rosters in a league                                                 | ✅          |
+| Leagues        | `GetLeagueUsers(ctx context.Context, leagueID string)`                                        | Get all users in a league                                                   | ✅          |
+| Leagues        | `GetMatchups(ctx context.Context, leagueID string, week int)`                                 | Get all matchups for a specific week in a league                            | ✅          |
+| Leagues        | `GetPlayoffsWinnersBracket(ctx context.Context, leagueID string)`                             | Get the winners bracket for league playoffs                                 | ✅          |
+| Leagues        | `GetPlayoffsLosersBracket(ctx context.Context, leagueID string)`                              | Get the losers bracket for league playoffs                                  | ✅          |
+| Leagues        | `GetTransactions(ctx context.Context, leagueID string, round int)`                            | Get all transactions for a specific round in a league                       | ✅          |
+| Leagues        | `GetTradedPicks(ctx context.Context, leagueID string)`                                        | Get all traded draft picks in a league                                      | ✅          |
+| Leagues        | `GetSportState(ctx context.Context, sport string)`                                            | Get current state of a sport (season, week, etc.)                           | ✅          |
+| Drafts         | `GetDraftsForUser(ctx context.Context, userID string, sport string, season int)`              | Get all drafts a user is in for a specific sport and season                 | ✅          |
+| Drafts         | `GetDraftsForLeague(ctx context.Context, leagueID string)`                                    | Get all drafts in a league                                                  | ✅          |
+| Drafts         | `GetDraft(ctx context.Context, draftID string)`                                               | Get details of a specific draft                                             | ✅          |
+| Drafts         | `GetAllDraftPicks(ctx context.Context, draftID string)`                                       | Get all picks in a draft                                                    | ✅          |
+| Drafts         | `GetDraftTradedPicks(ctx context.Context, draftID string)`                                    | Get all traded picks in a draft                                             | ✅          |
+| Players        | `GetAllPlayers(ctx context.Context, sport string)`                                            | Get all players for a sport (large response, use sparingly)                 | ✅          |
+| Players        | `GetTrendingPlayers(ctx context.Context, sport string, type string, hours int, limit int)`    | Get trending players with optional lookback hours and limit                 | ✅          |
+| Undocumented   | `GetNflProjections(ctx context.Context, year int, week int)`                                  | Get player projections for a specific NFL season and week                   | ✅          |
+| Undocumented   | `GetNflPlayerSeasonStats(ctx context.Context, playerID string, year int, seasonType SeasonType)` | Get season stats for a specific NFL player                                  | ✅          |
+| Undocumented   | `GetNflPlayer(ctx context.Context, playerID string)`                                          | Get detailed information for a specific NFL player                          | ✅          |
+| Undocumented   | `GetNflPlayerResearch(ctx context.Context, year int, week int, seasonType SeasonType)`        | Get player research data (ownership, start rates) for a specific week       | ✅          |
+| Undocumented   | `GetNflPlayerNews(ctx context.Context, playerID string, limit int)`                           | Get recent news for a specific NFL player                                   | ✅          |
+| Undocumented   | `GetNflTeamDepthChart(ctx context.Context, team string)`                                      | Get depth chart for a specific NFL team                                     | ✅          |
+| Undocumented   | `GetNflSchedule(ctx context.Context, year int, seasonType SeasonType)`                        | Get NFL schedule for a regular season or postseason                         | ✅          |
+| Undocumented   | `GetNflScores(ctx context.Context, year int, seasonType SeasonType)`                          | Get NFL scores for a regular season or postseason                           | ✅          |
 
 ## License
 

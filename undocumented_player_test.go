@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -46,7 +47,7 @@ func TestGetNflPlayer(t *testing.T) {
 	})
 
 	// Test successful request
-	player, err := client.GetNflPlayer("123")
+	player, err := client.GetNflPlayer(context.Background(), "123")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -99,7 +100,7 @@ func TestGetNflPlayerResearch(t *testing.T) {
 	})
 
 	// Test successful request
-	research, err := client.GetNflPlayerResearch(2023, 1, SeasonRegular)
+	research, err := client.GetNflPlayerResearch(context.Background(), 2023, 1, SeasonRegular)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -280,7 +281,7 @@ func TestGetNflPlayerSeasonStats(t *testing.T) {
 	})
 
 	// Test successful request
-	stats, err := client.GetNflPlayerSeasonStats("123", 2023, SeasonRegular)
+	stats, err := client.GetNflPlayerSeasonStats(context.Background(), "123", 2023, SeasonRegular)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -310,7 +311,7 @@ func TestGetNflPlayerError(t *testing.T) {
 	})
 
 	// Test error response
-	_, err := client.GetNflPlayer("123")
+	_, err := client.GetNflPlayer(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -329,7 +330,7 @@ func TestGetNflPlayerResearchError(t *testing.T) {
 	})
 
 	// Test error response
-	_, err := client.GetNflPlayerResearch(2023, 1, SeasonRegular)
+	_, err := client.GetNflPlayerResearch(context.Background(), 2023, 1, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -348,7 +349,7 @@ func TestGetNflPlayerSeasonStatsError(t *testing.T) {
 	})
 
 	// Test error response
-	_, err := client.GetNflPlayerSeasonStats("123", 2023, SeasonRegular)
+	_, err := client.GetNflPlayerSeasonStats(context.Background(), "123", 2023, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -368,7 +369,7 @@ func TestGetNflPlayerInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetNflPlayer("123")
+	_, err := client.GetNflPlayer(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -388,7 +389,7 @@ func TestGetNflPlayerResearchInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetNflPlayerResearch(2023, 1, SeasonRegular)
+	_, err := client.GetNflPlayerResearch(context.Background(), 2023, 1, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -408,7 +409,7 @@ func TestGetNflPlayerSeasonStatsInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetNflPlayerSeasonStats("123", 2023, SeasonRegular)
+	_, err := client.GetNflPlayerSeasonStats(context.Background(), "123", 2023, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -462,7 +463,7 @@ func TestGetNflPlayerNews(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	news, err := client.GetNflPlayerNews("3163", 6)
+	news, err := client.GetNflPlayerNews(context.Background(), "3163", 6)
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}
@@ -513,7 +514,7 @@ func TestGetNflPlayerNewsError(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetNflPlayerNews("3163", 6)
+	_, err := client.GetNflPlayerNews(context.Background(), "3163", 6)
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -530,7 +531,7 @@ func TestGetNflPlayerNewsInvalidResponse(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetNflPlayerNews("3163", 6)
+	_, err := client.GetNflPlayerNews(context.Background(), "3163", 6)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}

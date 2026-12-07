@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -43,7 +44,7 @@ func TestGetAllPlayers(t *testing.T) {
 	})
 
 	// Test successful request
-	players, err := client.GetAllPlayers("nfl")
+	players, err := client.GetAllPlayers(context.Background(), "nfl")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -90,7 +91,7 @@ func TestSaveAllPlayers(t *testing.T) {
 	filePath := filepath.Join(tmpDir, "players.json")
 
 	// Test saving players
-	success, err := client.SaveAllPlayers("nfl", filePath)
+	success, err := client.SaveAllPlayers(context.Background(), "nfl", filePath)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -188,7 +189,7 @@ func TestGetTrendingPlayers(t *testing.T) {
 	})
 
 	// Test getting trending players
-	trendingPlayers, err := client.GetTrendingPlayers("nfl", "add")
+	trendingPlayers, err := client.GetTrendingPlayers(context.Background(), "nfl", "add")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -236,7 +237,7 @@ func TestGetTrendingPlayersParams(t *testing.T) {
 	})
 
 	// Test getting trending players with parameters
-	trendingPlayers, err := client.GetTrendingPlayersParams("nfl", "add", 24, 10)
+	trendingPlayers, err := client.GetTrendingPlayersParams(context.Background(), "nfl", "add", 24, 10)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}

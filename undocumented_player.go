@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -165,12 +166,12 @@ type PlayerNews struct {
 
 // Get specific NFL player details.
 // (GET `https://api.sleeper.app/players/nfl/<player id>)
-func (c *Client) GetNflPlayer(playerID string) (Player, error) {
+func (c *Client) GetNflPlayer(ctx context.Context, playerID string) (Player, error) {
 	player := Player{}
 
 	url := fmt.Sprintf("%s/players/nfl/%s", c.sleeperURL, playerID)
 
-	data, err := c.getRequest(url)
+	data, err := c.getRequest(ctx, url)
 	if err != nil {
 		return player, err
 	}
@@ -182,7 +183,7 @@ func (c *Client) GetNflPlayer(playerID string) (Player, error) {
 
 // Get NFL players research
 // `GET https://api.sleeper.app/players/nfl/research/<regular or post>/<year>/<week>`
-func (c *Client) GetNflPlayerResearch(year int, week int, seasonType SeasonType) (map[string]PlayerResearch, error) {
+func (c *Client) GetNflPlayerResearch(ctx context.Context, year int, week int, seasonType SeasonType) (map[string]PlayerResearch, error) {
 	var results map[string]PlayerResearch
 	if err := seasonType.validate(); err != nil {
 		return results, err
@@ -195,7 +196,7 @@ func (c *Client) GetNflPlayerResearch(year int, week int, seasonType SeasonType)
 
 	url := fmt.Sprintf("%s/players/nfl/research/%s/%d/%d", c.sleeperURL, seasonType, year, week)
 
-	data, err := c.getRequest(url)
+	data, err := c.getRequest(ctx, url)
 	if err != nil {
 		return results, err
 	}
@@ -207,7 +208,7 @@ func (c *Client) GetNflPlayerResearch(year int, week int, seasonType SeasonType)
 
 // Get NFL player season stats
 // `GET https://api.sleeper.app/stats/nfl/player/<player id>?season_type=<regular or post>&season=<season>`
-func (c *Client) GetNflPlayerSeasonStats(playerID string, year int, seasonType SeasonType) (PlayerStats, error) {
+func (c *Client) GetNflPlayerSeasonStats(ctx context.Context, playerID string, year int, seasonType SeasonType) (PlayerStats, error) {
 	stats := PlayerStats{}
 	if err := seasonType.validate(); err != nil {
 		return stats, err
@@ -215,7 +216,7 @@ func (c *Client) GetNflPlayerSeasonStats(playerID string, year int, seasonType S
 
 	url := fmt.Sprintf("%s/stats/nfl/player/%s?season_type=%s&season=%d", c.sleeperURL, playerID, seasonType, year)
 
-	data, err := c.getRequest(url)
+	data, err := c.getRequest(ctx, url)
 	if err != nil {
 		return stats, err
 	}
@@ -227,12 +228,12 @@ func (c *Client) GetNflPlayerSeasonStats(playerID string, year int, seasonType S
 
 // Get NFL player news
 // `GET https://api.sleeper.app/players/nfl/<player id>/news?limit=<limit>`
-func (c *Client) GetNflPlayerNews(playerID string, limit int) ([]PlayerNews, error) {
+func (c *Client) GetNflPlayerNews(ctx context.Context, playerID string, limit int) ([]PlayerNews, error) {
 	news := []PlayerNews{}
 
 	url := fmt.Sprintf("%s/players/nfl/%s/news?limit=%d", c.sleeperURL, playerID, limit)
 
-	data, err := c.getRequest(url)
+	data, err := c.getRequest(ctx, url)
 	if err != nil {
 		return news, err
 	}

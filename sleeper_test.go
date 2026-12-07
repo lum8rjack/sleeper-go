@@ -2,6 +2,7 @@ package sleeper
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -104,7 +105,7 @@ func TestGetRequest(t *testing.T) {
 	})
 
 	// Test successful request
-	data, err := client.getRequest(client.sleeperURL + "/test")
+	data, err := client.getRequest(context.Background(), client.sleeperURL+"/test")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -115,7 +116,7 @@ func TestGetRequest(t *testing.T) {
 	// Test rate limiting
 	start := time.Now()
 	for i := 0; i < 10; i++ {
-		_, err := client.getRequest(client.sleeperURL + "/test")
+		_, err := client.getRequest(context.Background(), client.sleeperURL+"/test")
 		if err != nil {
 			t.Errorf("Expected no error, got %v", err)
 		}
@@ -139,9 +140,26 @@ func TestGetRequestError(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	// Test error response
-	_, err := client.getRequest("/nonexistent")
-	if err == nil {
-		t.Error("Expected error, got nil")
+	_, err := client.getRequest(context.Background(), ts.URL+"/nonexistent")
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("Expected APIError, got %v", err)
+	}
+	if apiErr.StatusCode != http.StatusNotFound {
+		t.Errorf("Expected status %d, got %d", http.StatusNotFound, apiErr.StatusCode)
+	}
+	if apiErr.Status != "Not Found" {
+		t.Errorf("Expected status Not Found, got %q", apiErr.Status)
+	}
+}
+
+func TestGetRequestCanceled(t *testing.T) {
+	client := NewClient()
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	_, err := client.getRequest(ctx, "https://api.sleeper.app/v1/state/nfl")
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("Expected context.Canceled, got %v", err)
 	}
 }

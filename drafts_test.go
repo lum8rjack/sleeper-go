@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -67,7 +68,7 @@ func TestGetDraftsForUser(t *testing.T) {
 	})
 
 	// Test successful request
-	drafts, err := client.GetDraftsForUser("123", "nfl", 2023)
+	drafts, err := client.GetDraftsForUser(context.Background(), "123", "nfl", 2023)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -117,7 +118,7 @@ func TestGetDraftsForLeague(t *testing.T) {
 	})
 
 	// Test successful request
-	drafts, err := client.GetDraftsForLeague("456")
+	drafts, err := client.GetDraftsForLeague(context.Background(), "456")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -169,7 +170,7 @@ func TestGetDraft(t *testing.T) {
 	})
 
 	// Test successful request
-	draft, err := client.GetDraft("123")
+	draft, err := client.GetDraft(context.Background(), "123")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -231,7 +232,7 @@ func TestGetAllDraftPicks(t *testing.T) {
 	})
 
 	// Test successful request
-	picks, err := client.GetAllDraftPicks("123")
+	picks, err := client.GetAllDraftPicks(context.Background(), "123")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -281,7 +282,7 @@ func TestGetDraftTradedPicks(t *testing.T) {
 	})
 
 	// Test successful request
-	picks, err := client.GetDraftTradedPicks("123")
+	picks, err := client.GetDraftTradedPicks(context.Background(), "123")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -310,7 +311,7 @@ func TestGetDraftError(t *testing.T) {
 	})
 
 	// Test draft not found
-	_, err := client.GetDraft("nonexistent")
+	_, err := client.GetDraft(context.Background(), "nonexistent")
 	if err == nil {
 		t.Error("Expected error for nonexistent draft, got nil")
 	}
@@ -330,7 +331,7 @@ func TestGetDraftInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetDraft("123")
+	_, err := client.GetDraft(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}

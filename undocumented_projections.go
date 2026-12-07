@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -80,7 +81,7 @@ type Projections []struct {
 
 // Get NFL player score projections for a specific season and week.
 // (GET `https://api.sleeper.app/projections/nfl/<season>/<week>?season_type=regular&position[]=FLEX&position[]=K&position[]=QB&position[]=RB&position[]=TE&position[]=WR&position[]=DEF`)
-func (c *Client) GetNflProjections(season int, week int) (Projections, error) {
+func (c *Client) GetNflProjections(ctx context.Context, season int, week int) (Projections, error) {
 	projections := Projections{}
 
 	// Sleeper only has data from 2009 to present
@@ -90,7 +91,7 @@ func (c *Client) GetNflProjections(season int, week int) (Projections, error) {
 
 	url := fmt.Sprintf("%s/projections/nfl/%d/%d?season_type=regular&position[]=FLEX&position[]=K&position[]=QB&position[]=RB&position[]=TE&position[]=WR&position[]=DEF", c.sleeperURL, season, week)
 
-	data, err := c.getRequest(url)
+	data, err := c.getRequest(ctx, url)
 	if err != nil {
 		return projections, err
 	}

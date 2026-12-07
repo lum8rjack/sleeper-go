@@ -8,7 +8,6 @@ package sleeper
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -110,28 +109,39 @@ func (c *Client) BaseURL() string {
 	return c.sleeperURL
 }
 
+// APIError is returned when Sleeper responds with a non-200 status code.
+type APIError struct {
+	StatusCode int
+	Status     string
+}
+
+func (e *APIError) Error() string {
+	if e.Status != "" {
+		return fmt.Sprintf("web request error: %d %s", e.StatusCode, e.Status)
+	}
+	return fmt.Sprintf("web request error: %d", e.StatusCode)
+}
+
 // Send a basic HTTP GET request.
-func (c *Client) getRequest(url string) ([]byte, error) {
-	// Wait for rate limiter
-	if err := c.limiter.Wait(context.Background()); err != nil {
+func (c *Client) getRequest(ctx context.Context, url string) ([]byte, error) {
+	if err := c.limiter.Wait(ctx); err != nil {
 		return nil, err
 	}
 
-	resp, err := c.httpClient.Get(url)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	resp, err := c.httpClient.Do(req)
 	if err != nil {
 		return nil, err
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode != 200 {
-		val, ok := errorCodes[resp.StatusCode]
-		if ok {
-			e := fmt.Sprintf("web request error: %d %s\n", resp.StatusCode, val)
-			return nil, errors.New(e)
-		} else {
-			e := fmt.Sprintf("web request error: %d\n", resp.StatusCode)
-			return nil, errors.New(e)
-		}
+	if resp.StatusCode != http.StatusOK {
+		status := errorCodes[resp.StatusCode]
+		return nil, &APIError{StatusCode: resp.StatusCode, Status: status}
 	}
 
 	return io.ReadAll(resp.Body)

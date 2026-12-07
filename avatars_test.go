@@ -2,6 +2,7 @@ package sleeper
 
 import (
 	"bytes"
+	"context"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -22,7 +23,7 @@ func TestGetAvatar(t *testing.T) {
 	client := NewClient()
 	client.avatarURL = ts.URL
 
-	got, err := client.GetAvatar("abc123")
+	got, err := client.GetAvatar(context.Background(), "abc123")
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}
@@ -46,7 +47,7 @@ func TestGetAvatarThumbnail(t *testing.T) {
 	client := NewClient()
 	client.avatarURL = ts.URL
 
-	got, err := client.GetAvatarThumbnail("abc123")
+	got, err := client.GetAvatarThumbnail(context.Background(), "abc123")
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}
@@ -64,7 +65,7 @@ func TestGetAvatarError(t *testing.T) {
 	client := NewClient()
 	client.avatarURL = ts.URL
 
-	_, err := client.GetAvatar("missing")
+	_, err := client.GetAvatar(context.Background(), "missing")
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -79,7 +80,7 @@ func TestGetAvatarThumbnailError(t *testing.T) {
 	client := NewClient()
 	client.avatarURL = ts.URL
 
-	_, err := client.GetAvatarThumbnail("missing")
+	_, err := client.GetAvatarThumbnail(context.Background(), "missing")
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}

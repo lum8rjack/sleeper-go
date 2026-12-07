@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -18,7 +19,7 @@ type NflSchedule []struct {
 
 // Get NFL schedule.
 // `GET https://api.sleeper.app/schedule/nfl/<regular or post>/<year>`
-func (c *Client) GetNflSchedule(year int, seasonType SeasonType) (NflSchedule, error) {
+func (c *Client) GetNflSchedule(ctx context.Context, year int, seasonType SeasonType) (NflSchedule, error) {
 	schedule := NflSchedule{}
 	if err := seasonType.validate(); err != nil {
 		return schedule, err
@@ -31,7 +32,7 @@ func (c *Client) GetNflSchedule(year int, seasonType SeasonType) (NflSchedule, e
 
 	url := fmt.Sprintf("%s/schedule/nfl/%s/%d", c.sleeperURL, seasonType, year)
 
-	data, err := c.getRequest(url)
+	data, err := c.getRequest(ctx, url)
 	if err != nil {
 		return schedule, err
 	}
@@ -193,7 +194,7 @@ type NflScore struct {
 
 // Get NFL scores.
 // `GET https://api.sleeper.app/scores/nfl/<regular or post>/<year>`
-func (c *Client) GetNflScores(year int, seasonType SeasonType) (NflScores, error) {
+func (c *Client) GetNflScores(ctx context.Context, year int, seasonType SeasonType) (NflScores, error) {
 	scores := NflScores{}
 	if err := seasonType.validate(); err != nil {
 		return scores, err
@@ -206,7 +207,7 @@ func (c *Client) GetNflScores(year int, seasonType SeasonType) (NflScores, error
 
 	url := fmt.Sprintf("%s/scores/nfl/%s/%d", c.sleeperURL, seasonType, year)
 
-	data, err := c.getRequest(url)
+	data, err := c.getRequest(ctx, url)
 	if err != nil {
 		return scores, err
 	}

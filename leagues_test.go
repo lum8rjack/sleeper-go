@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -46,7 +47,7 @@ func TestGetAllLeagesForUser(t *testing.T) {
 	})
 
 	// Test successful request
-	leagues, err := client.GetAllLeaguesForUser("123", "nfl", 2023)
+	leagues, err := client.GetAllLeaguesForUser(context.Background(), "123", "nfl", 2023)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -131,7 +132,7 @@ func TestGetLeague(t *testing.T) {
 	})
 
 	// Test successful request
-	league, err := client.GetLeague("123")
+	league, err := client.GetLeague(context.Background(), "123")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -188,7 +189,7 @@ func TestGetRosters(t *testing.T) {
 	})
 
 	// Test successful request
-	rosters, err := client.GetRosters("123")
+	rosters, err := client.GetRosters(context.Background(), "123")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -234,7 +235,7 @@ func TestGetLeagueUsers(t *testing.T) {
 	})
 
 	// Test successful request
-	users, err := client.GetLeagueUsers("123")
+	users, err := client.GetLeagueUsers(context.Background(), "123")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -280,7 +281,7 @@ func TestGetMatchups(t *testing.T) {
 	})
 
 	// Test successful request
-	matchups, err := client.GetMatchups("123", 1)
+	matchups, err := client.GetMatchups(context.Background(), "123", 1)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -324,7 +325,7 @@ func TestGetSportState(t *testing.T) {
 	})
 
 	// Test successful request
-	state, err := client.GetSportState("nfl")
+	state, err := client.GetSportState(context.Background(), "nfl")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -350,7 +351,7 @@ func TestGetLeagueError(t *testing.T) {
 	})
 
 	// Test league not found
-	_, err := client.GetLeague("nonexistent")
+	_, err := client.GetLeague(context.Background(), "nonexistent")
 	if err == nil {
 		t.Error("Expected error for nonexistent league, got nil")
 	}
@@ -370,7 +371,7 @@ func TestGetLeagueInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetLeague("123")
+	_, err := client.GetLeague(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -406,7 +407,7 @@ func TestGetPlayoffsWinnersBracket(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	rounds, err := client.GetPlayoffsWinnersBracket("123")
+	rounds, err := client.GetPlayoffsWinnersBracket(context.Background(), "123")
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}
@@ -451,7 +452,7 @@ func TestGetPlayoffsLosersBracket(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	rounds, err := client.GetPlayoffsLosersBracket("123")
+	rounds, err := client.GetPlayoffsLosersBracket(context.Background(), "123")
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}
@@ -492,7 +493,7 @@ func TestGetTransactions(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	transactions, err := client.GetTransactions("123", 1)
+	transactions, err := client.GetTransactions(context.Background(), "123", 1)
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}
@@ -539,7 +540,7 @@ func TestGetLeagueTradedPicks(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	picks, err := client.GetLeagueTradedPicks("123")
+	picks, err := client.GetLeagueTradedPicks(context.Background(), "123")
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}
@@ -564,7 +565,7 @@ func TestGetPlayoffsWinnersBracketError(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetPlayoffsWinnersBracket("123")
+	_, err := client.GetPlayoffsWinnersBracket(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -580,7 +581,7 @@ func TestGetPlayoffsLosersBracketError(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetPlayoffsLosersBracket("123")
+	_, err := client.GetPlayoffsLosersBracket(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -596,7 +597,7 @@ func TestGetTransactionsError(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetTransactions("123", 1)
+	_, err := client.GetTransactions(context.Background(), "123", 1)
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -612,7 +613,7 @@ func TestGetLeagueTradedPicksError(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetLeagueTradedPicks("123")
+	_, err := client.GetLeagueTradedPicks(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -629,7 +630,7 @@ func TestGetPlayoffsWinnersBracketInvalidResponse(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetPlayoffsWinnersBracket("123")
+	_, err := client.GetPlayoffsWinnersBracket(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -646,7 +647,7 @@ func TestGetPlayoffsLosersBracketInvalidResponse(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetPlayoffsLosersBracket("123")
+	_, err := client.GetPlayoffsLosersBracket(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -663,7 +664,7 @@ func TestGetTransactionsInvalidResponse(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetTransactions("123", 1)
+	_, err := client.GetTransactions(context.Background(), "123", 1)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -680,7 +681,7 @@ func TestGetLeagueTradedPicksInvalidResponse(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetLeagueTradedPicks("123")
+	_, err := client.GetLeagueTradedPicks(context.Background(), "123")
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}

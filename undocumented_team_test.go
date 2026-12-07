@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -59,7 +60,7 @@ func TestGetNflTeamDepthChart(t *testing.T) {
 	})
 
 	// Test successful request
-	depthChart, err := client.GetNflTeamDepthChart("SF")
+	depthChart, err := client.GetNflTeamDepthChart(context.Background(), "SF")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -118,7 +119,7 @@ func TestGetNflTeamDepthChartError(t *testing.T) {
 	})
 
 	// Test team not found
-	_, err := client.GetNflTeamDepthChart("nonexistent")
+	_, err := client.GetNflTeamDepthChart(context.Background(), "nonexistent")
 	if err == nil {
 		t.Error("Expected error for nonexistent team, got nil")
 	}
@@ -138,7 +139,7 @@ func TestGetNflTeamDepthChartInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetNflTeamDepthChart("SF")
+	_, err := client.GetNflTeamDepthChart(context.Background(), "SF")
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -158,7 +159,7 @@ func TestGetNflTeamDepthChartEmptyResponse(t *testing.T) {
 	})
 
 	// Test empty response
-	depthChart, err := client.GetNflTeamDepthChart("SF")
+	depthChart, err := client.GetNflTeamDepthChart(context.Background(), "SF")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}

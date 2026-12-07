@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 )
@@ -35,12 +36,12 @@ type TeamDepthChart struct {
 
 // Get NFL team depth chart.
 // `GET https://api.sleeper.app/players/nfl/<team>/depth_chart`
-func (c *Client) GetNflTeamDepthChart(team string) (TeamDepthChart, error) {
+func (c *Client) GetNflTeamDepthChart(ctx context.Context, team string) (TeamDepthChart, error) {
 	tdc := TeamDepthChart{}
 
 	url := fmt.Sprintf("%s/players/nfl/%s/depth_chart", c.sleeperURL, team)
 
-	data, err := c.getRequest(url)
+	data, err := c.getRequest(ctx, url)
 	if err != nil {
 		return tdc, err
 	}

@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -39,7 +40,7 @@ func TestGetUserByUsername(t *testing.T) {
 	})
 
 	// Test successful request
-	user, err := client.GetUserByUsername("testuser")
+	user, err := client.GetUserByUsername(context.Background(), "testuser")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -87,7 +88,7 @@ func TestGetUserByID(t *testing.T) {
 	})
 
 	// Test successful request
-	user, err := client.GetUserByID("123")
+	user, err := client.GetUserByID(context.Background(), "123")
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -113,13 +114,13 @@ func TestGetUserNotFound(t *testing.T) {
 	})
 
 	// Test user not found by username
-	_, err := client.GetUserByUsername("nonexistent")
+	_, err := client.GetUserByUsername(context.Background(), "nonexistent")
 	if err == nil {
 		t.Error("Expected error for nonexistent user, got nil")
 	}
 
 	// Test user not found by ID
-	_, err = client.GetUserByID("nonexistent")
+	_, err = client.GetUserByID(context.Background(), "nonexistent")
 	if err == nil {
 		t.Error("Expected error for nonexistent user ID, got nil")
 	}
@@ -139,7 +140,7 @@ func TestGetUserInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetUserByUsername("testuser")
+	_, err := client.GetUserByUsername(context.Background(), "testuser")
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
