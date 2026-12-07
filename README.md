@@ -84,10 +84,10 @@ With this in mind, I have created additional methods to save the players informa
 func (c *Client) GetAllPlayers(ctx context.Context, sport string) (Players, error)
 
 // Get all players and save the details to a file
-func (c *Client) SaveAllPlayers(ctx context.Context, sport string, file string) (bool, error)
+func (c *Client) SaveAllPlayers(ctx context.Context, sport string, file string) error
 
-// Get all players from a saved file
-func GetAllPlayers(file string) (Players, error)
+// Load players from a saved file
+func LoadPlayers(file string) (Players, error)
 ```
 
 ## Sleeper API Implementation Status
@@ -116,7 +116,7 @@ The following table shows the implementation status of all known Sleeper API end
 | Drafts         | `GetAllDraftPicks(ctx context.Context, draftID string)`                                       | Get all picks in a draft                                                    | ✅          |
 | Drafts         | `GetDraftTradedPicks(ctx context.Context, draftID string)`                                    | Get all traded picks in a draft                                             | ✅          |
 | Players        | `GetAllPlayers(ctx context.Context, sport string)`                                            | Get all players for a sport (large response, use sparingly)                 | ✅          |
-| Players        | `GetTrendingPlayers(ctx context.Context, sport string, type string, hours int, limit int)`    | Get trending players with optional lookback hours and limit                 | ✅          |
+| Players        | `GetTrendingPlayers(ctx context.Context, sport string, trendingType string, hours int, limit int)`    | Get trending players with optional lookback hours and limit                 | ✅          |
 | Undocumented   | `GetNflProjections(ctx context.Context, year int, week int)`                                  | Get player projections for a specific NFL season and week                   | ✅          |
 | Undocumented   | `GetNflPlayerSeasonStats(ctx context.Context, playerID string, year int, seasonType SeasonType)` | Get season stats for a specific NFL player                                  | ✅          |
 | Undocumented   | `GetNflPlayer(ctx context.Context, playerID string)`                                          | Get detailed information for a specific NFL player                          | ✅          |

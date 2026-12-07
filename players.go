@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 )
 
 type TrendingPlayer struct {
@@ -96,30 +97,26 @@ func (c *Client) GetAllPlayers(ctx context.Context, sport string) (Players, erro
 //
 // You should save this information on your own servers as this is not intended to be called every time you need to look up players due to the filesize being close to 5MB in size.
 // You do not need to call this endpoint more than once per day.
-func (c *Client) SaveAllPlayers(ctx context.Context, sport string, file string) (bool, error) {
+func (c *Client) SaveAllPlayers(ctx context.Context, sport string, file string) error {
 	url := fmt.Sprintf("%s/v1/players/%s", c.sleeperURL, sport)
 
 	data, err := c.getRequest(ctx, url)
 	if err != nil {
-		return false, err
+		return err
 	}
 
 	f, err := os.Create(file)
 	if err != nil {
-		return false, err
+		return err
 	}
 	defer f.Close()
 
 	_, err = f.Write(data)
-	if err != nil {
-		return false, err
-	}
-
-	return true, nil
+	return err
 }
 
-// Get all players from a file.
-func GetAllPlayers(file string) (Players, error) {
+// LoadPlayers reads a player file written by SaveAllPlayers.
+func LoadPlayers(file string) (Players, error) {
 	players := Players{}
 
 	data, err := os.ReadFile(file)
@@ -132,29 +129,23 @@ func GetAllPlayers(file string) (Players, error) {
 	return players, err
 }
 
-// Get a list of trending players based on adds or drops in the past 24 hours. Trending type is add or drop.
-// (GET `https://api.sleeper.app/v1/players/<sport>/trending/<type>`)
-func (c *Client) GetTrendingPlayers(ctx context.Context, sport string, trendingType string) ([]TrendingPlayer, error) {
+// Get a list of trending players based on adds or drops. Trending type is add or drop.
+// An hours or limit value of 0 omits that query parameter and uses Sleeper's default.
+// (GET `https://api.sleeper.app/v1/players/<sport>/trending/<type>?lookback_hours=<hours>&limit=<int>`)
+func (c *Client) GetTrendingPlayers(ctx context.Context, sport string, trendingType string, hours int, limit int) ([]TrendingPlayer, error) {
 	trendingPlayer := []TrendingPlayer{}
 
 	url := fmt.Sprintf("%s/v1/players/%s/trending/%s", c.sleeperURL, sport, trendingType)
-
-	data, err := c.getRequest(ctx, url)
-	if err != nil {
-		return trendingPlayer, err
+	var query []string
+	if hours > 0 {
+		query = append(query, fmt.Sprintf("lookback_hours=%d", hours))
 	}
-
-	err = json.Unmarshal(data, &trendingPlayer)
-
-	return trendingPlayer, err
-}
-
-// Get a list of trending players based on adds or drops in the past X hours. Trending type is add or drop.
-// (GET `https://api.sleeper.app/v1/players/<sport>/trending/<type>?lookback_hours=<hours>&limit=<int>`)
-func (c *Client) GetTrendingPlayersParams(ctx context.Context, sport string, trendingType string, hours int, limit int) ([]TrendingPlayer, error) {
-	trendingPlayer := []TrendingPlayer{}
-
-	url := fmt.Sprintf("%s/v1/players/%s/trending/%s?lookback_hours=%d&limit=%d", c.sleeperURL, sport, trendingType, hours, limit)
+	if limit > 0 {
+		query = append(query, fmt.Sprintf("limit=%d", limit))
+	}
+	if len(query) > 0 {
+		url += "?" + strings.Join(query, "&")
+	}
 
 	data, err := c.getRequest(ctx, url)
 	if err != nil {

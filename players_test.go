@@ -91,12 +91,9 @@ func TestSaveAllPlayers(t *testing.T) {
 	filePath := filepath.Join(tmpDir, "players.json")
 
 	// Test saving players
-	success, err := client.SaveAllPlayers(context.Background(), "nfl", filePath)
+	err = client.SaveAllPlayers(context.Background(), "nfl", filePath)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
-	}
-	if !success {
-		t.Error("Expected save to be successful")
 	}
 
 	// Verify file contents
@@ -116,7 +113,7 @@ func TestSaveAllPlayers(t *testing.T) {
 	}
 }
 
-func TestGetAllPlayersFromFile(t *testing.T) {
+func TestLoadPlayers(t *testing.T) {
 	// Create mock player data
 	mockPlayers := Players{
 		"1": Player{
@@ -143,7 +140,7 @@ func TestGetAllPlayersFromFile(t *testing.T) {
 	}
 
 	// Test reading players from file
-	players, err := GetAllPlayers(filePath)
+	players, err := LoadPlayers(filePath)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -178,6 +175,9 @@ func TestGetTrendingPlayers(t *testing.T) {
 
 	// Create test server
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.RawQuery != "" {
+			t.Errorf("Expected no query, got %s", r.URL.RawQuery)
+		}
 		w.WriteHeader(http.StatusOK)
 		w.Write(mockData)
 	}))
@@ -188,8 +188,8 @@ func TestGetTrendingPlayers(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	// Test getting trending players
-	trendingPlayers, err := client.GetTrendingPlayers(context.Background(), "nfl", "add")
+	// Test getting trending players with Sleeper's defaults
+	trendingPlayers, err := client.GetTrendingPlayers(context.Background(), "nfl", "add", 0, 0)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -203,7 +203,7 @@ func TestGetTrendingPlayers(t *testing.T) {
 	}
 }
 
-func TestGetTrendingPlayersParams(t *testing.T) {
+func TestGetTrendingPlayersLookback(t *testing.T) {
 	// Create mock trending players data
 	mockTrendingPlayers := []TrendingPlayer{
 		{
@@ -237,7 +237,7 @@ func TestGetTrendingPlayersParams(t *testing.T) {
 	})
 
 	// Test getting trending players with parameters
-	trendingPlayers, err := client.GetTrendingPlayersParams(context.Background(), "nfl", "add", 24, 10)
+	trendingPlayers, err := client.GetTrendingPlayers(context.Background(), "nfl", "add", 24, 10)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
