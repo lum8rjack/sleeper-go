@@ -18,11 +18,10 @@ type NflSchedule []struct {
 
 // Get NFL schedule.
 // `GET https://api.sleeper.app/schedule/nfl/<regular or post>/<year>`
-func (c *Client) GetNflSchedule(year int, postseason bool) (NflSchedule, error) {
+func (c *Client) GetNflSchedule(year int, seasonType SeasonType) (NflSchedule, error) {
 	schedule := NflSchedule{}
-	reg := "regular"
-	if postseason {
-		reg = "post"
+	if err := seasonType.validate(); err != nil {
+		return schedule, err
 	}
 
 	// Sleeper only has data from 2009 to present
@@ -30,7 +29,7 @@ func (c *Client) GetNflSchedule(year int, postseason bool) (NflSchedule, error) 
 		return schedule, errors.New("invalid year - must be between 2009 and current")
 	}
 
-	url := fmt.Sprintf("%s/schedule/nfl/%s/%d", c.sleeperURL, reg, year)
+	url := fmt.Sprintf("%s/schedule/nfl/%s/%d", c.sleeperURL, seasonType, year)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -194,11 +193,10 @@ type NflScore struct {
 
 // Get NFL scores.
 // `GET https://api.sleeper.app/scores/nfl/<regular or post>/<year>`
-func (c *Client) GetNflScores(year int, postseason bool) (NflScores, error) {
+func (c *Client) GetNflScores(year int, seasonType SeasonType) (NflScores, error) {
 	scores := NflScores{}
-	reg := "regular"
-	if postseason {
-		reg = "post"
+	if err := seasonType.validate(); err != nil {
+		return scores, err
 	}
 
 	// Sleeper only has data from 2009 to present
@@ -206,7 +204,7 @@ func (c *Client) GetNflScores(year int, postseason bool) (NflScores, error) {
 		return scores, errors.New("invalid year - must be between 2009 and current")
 	}
 
-	url := fmt.Sprintf("%s/scores/nfl/%s/%d", c.sleeperURL, reg, year)
+	url := fmt.Sprintf("%s/scores/nfl/%s/%d", c.sleeperURL, seasonType, year)
 
 	data, err := c.getRequest(url)
 	if err != nil {

@@ -22,10 +22,10 @@ type TeamMatchup struct {
 }
 
 // Get matchup information for the specified week.
-func (c *Client) GetTeamMatchups(league_id string, week int) ([]TeamMatchup, error) {
+func (c *Client) GetTeamMatchups(leagueID string, week int) ([]TeamMatchup, error) {
 	var matchups []TeamMatchup
 
-	teaminfo, err := c.getFantasyInfo(league_id, week)
+	teaminfo, err := c.getFantasyInfo(leagueID, week)
 	if err != nil {
 		return matchups, err
 	}
@@ -67,10 +67,10 @@ type Scoreboard struct {
 }
 
 // Get the scoreboard for each game for the specified week.
-func (c *Client) GetScoreboards(league_id string, week int) ([]Scoreboard, error) {
+func (c *Client) GetScoreboards(leagueID string, week int) ([]Scoreboard, error) {
 	var scoreboards []Scoreboard
 
-	teaminfo, err := c.getFantasyInfo(league_id, week)
+	teaminfo, err := c.getFantasyInfo(leagueID, week)
 	if err != nil {
 		return scoreboards, err
 	}
@@ -104,12 +104,12 @@ func (c *Client) GetScoreboards(league_id string, week int) ([]Scoreboard, error
 }
 
 // Sends multiple API requests to get information for matchups, records, and scoreboard in order to correlate the data into one structure
-func (c *Client) getFantasyInfo(league_id string, week int) ([]customTeamInfo, error) {
+func (c *Client) getFantasyInfo(leagueID string, week int) ([]customTeamInfo, error) {
 	var customInfo []customTeamInfo
 	matchupWeek := week
 
 	if week <= 0 {
-		league, err := c.GetLeague(league_id)
+		league, err := c.GetLeague(leagueID)
 		if err != nil {
 			return customInfo, err
 		}
@@ -127,19 +127,19 @@ func (c *Client) getFantasyInfo(league_id string, week int) ([]customTeamInfo, e
 	}
 
 	// Get the matchups in the league
-	matchups, err := c.GetMatchups(league_id, matchupWeek)
+	matchups, err := c.GetMatchups(leagueID, matchupWeek)
 	if err != nil {
 		return customInfo, err
 	}
 
 	// Get the rosters in the league
-	rosters, err := c.GetRosters(league_id)
+	rosters, err := c.GetRosters(leagueID)
 	if err != nil {
 		return customInfo, err
 	}
 
 	// Get the users in the league
-	users, err := c.GetLeagueUsers(league_id)
+	users, err := c.GetLeagueUsers(leagueID)
 	if err != nil {
 		return customInfo, err
 	}

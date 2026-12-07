@@ -38,8 +38,8 @@ func (c *Client) GetUserByUsername(username string) (User, error) {
 
 // Get the user's information by their user id.
 // (GET `https://api.sleeper.app/v1/user/<user_id>`)
-func (c *Client) GetUserByID(id string) (User, error) {
-	url := fmt.Sprintf("%s/v1/user/%s", c.sleeperURL, id)
+func (c *Client) GetUserByID(userID string) (User, error) {
+	url := fmt.Sprintf("%s/v1/user/%s", c.sleeperURL, userID)
 	return c.getUser(url)
 }
 

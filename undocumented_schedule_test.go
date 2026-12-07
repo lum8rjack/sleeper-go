@@ -51,7 +51,7 @@ func TestGetNflScheduleRegularSeason(t *testing.T) {
 	})
 
 	// Test successful request
-	schedule, err := client.GetNflSchedule(2023, false)
+	schedule, err := client.GetNflSchedule(2023, SeasonRegular)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -114,7 +114,7 @@ func TestGetNflSchedulePostseason(t *testing.T) {
 	})
 
 	// Test successful request
-	schedule, err := client.GetNflSchedule(2023, true)
+	schedule, err := client.GetNflSchedule(2023, SeasonPost)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -136,16 +136,25 @@ func TestGetNflScheduleInvalidYear(t *testing.T) {
 	client := NewClient()
 
 	// Test year before 2009
-	_, err := client.GetNflSchedule(2008, false)
+	_, err := client.GetNflSchedule(2008, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for year before 2009, got nil")
 	}
 
 	// Test year in future
 	futureYear := time.Now().Year() + 1
-	_, err = client.GetNflSchedule(futureYear, false)
+	_, err = client.GetNflSchedule(futureYear, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for future year, got nil")
+	}
+}
+
+func TestGetNflScheduleInvalidSeason(t *testing.T) {
+	client := NewClient()
+
+	_, err := client.GetNflSchedule(2023, SeasonType("pre"))
+	if err == nil {
+		t.Error("Expected error for invalid season type, got nil")
 	}
 }
 
@@ -162,7 +171,7 @@ func TestGetNflScheduleError(t *testing.T) {
 	})
 
 	// Test error response
-	_, err := client.GetNflSchedule(2023, false)
+	_, err := client.GetNflSchedule(2023, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -182,7 +191,7 @@ func TestGetNflScheduleInvalidResponse(t *testing.T) {
 	})
 
 	// Test invalid JSON response
-	_, err := client.GetNflSchedule(2023, false)
+	_, err := client.GetNflSchedule(2023, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -202,7 +211,7 @@ func TestGetNflScheduleEmptyResponse(t *testing.T) {
 	})
 
 	// Test empty response
-	schedule, err := client.GetNflSchedule(2023, false)
+	schedule, err := client.GetNflSchedule(2023, SeasonRegular)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}
@@ -261,7 +270,7 @@ func TestGetNflScoresRegularSeason(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	scores, err := client.GetNflScores(2023, false)
+	scores, err := client.GetNflScores(2023, SeasonRegular)
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}
@@ -315,7 +324,7 @@ func TestGetNflScoresPostseason(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	scores, err := client.GetNflScores(2023, true)
+	scores, err := client.GetNflScores(2023, SeasonPost)
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}
@@ -333,12 +342,12 @@ func TestGetNflScoresPostseason(t *testing.T) {
 func TestGetNflScoresInvalidYear(t *testing.T) {
 	client := NewClient()
 
-	_, err := client.GetNflScores(2008, false)
+	_, err := client.GetNflScores(2008, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for year before 2009, got nil")
 	}
 
-	_, err = client.GetNflScores(time.Now().Year()+1, false)
+	_, err = client.GetNflScores(time.Now().Year()+1, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for future year, got nil")
 	}
@@ -354,7 +363,7 @@ func TestGetNflScoresError(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetNflScores(2023, false)
+	_, err := client.GetNflScores(2023, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for 404 response, got nil")
 	}
@@ -371,7 +380,7 @@ func TestGetNflScoresInvalidResponse(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	_, err := client.GetNflScores(2023, false)
+	_, err := client.GetNflScores(2023, SeasonRegular)
 	if err == nil {
 		t.Error("Expected error for invalid JSON, got nil")
 	}
@@ -388,7 +397,7 @@ func TestGetNflScoresEmptyResponse(t *testing.T) {
 		BaseURL: ts.URL,
 	})
 
-	scores, err := client.GetNflScores(2023, false)
+	scores, err := client.GetNflScores(2023, SeasonRegular)
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
 	}

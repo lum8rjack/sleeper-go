@@ -53,7 +53,7 @@ type TeamMatchup struct {
 	Team2Wins   int
 }
 
-func (c *Client) GetTeamMatchups(league_id string, week int) ([]TeamMatchup, error)
+func (c *Client) GetTeamMatchups(leagueID string, week int) ([]TeamMatchup, error)
 ```
 
 ### GetScoreboards
@@ -67,7 +67,7 @@ type Scoreboard struct {
 	Points2   float32 `json:"points_2"`
 }
 
-func (c *Client) GetScoreboards(league_id string, week int) ([]Scoreboard, error)
+func (c *Client) GetScoreboards(leagueID string, week int) ([]Scoreboard, error)
 ```
 
 ### Players
@@ -115,13 +115,13 @@ The following table shows the implementation status of all known Sleeper API end
 | Players        | `GetAllPlayers(sport string)`                                            | Get all players for a sport (large response, use sparingly)                 | ✅          |
 | Players        | `GetTrendingPlayers(sport string, type string, hours int, limit int)`    | Get trending players with optional lookback hours and limit                 | ✅          |
 | Undocumented   | `GetNflProjections(year int, week int)`                                  | Get player projections for a specific NFL season and week                   | ✅          |
-| Undocumented   | `GetNflPlayerSeasonStats(playerID int, year int, postseason bool)`       | Get season stats for a specific NFL player                                  | ✅          |
-| Undocumented   | `GetNflPlayer(playerID int)`                                             | Get detailed information for a specific NFL player                          | ✅          |
-| Undocumented   | `GetNflPlayerResearch(year int, week int, postseason bool)`              | Get player research data (ownership, start rates) for a specific week       | ✅          |
-| Undocumented   | `GetNflPlayerNews(playerID int, limit int)`                              | Get recent news for a specific NFL player                                   | ✅          |
+| Undocumented   | `GetNflPlayerSeasonStats(playerID string, year int, seasonType SeasonType)` | Get season stats for a specific NFL player                                  | ✅          |
+| Undocumented   | `GetNflPlayer(playerID string)`                                          | Get detailed information for a specific NFL player                          | ✅          |
+| Undocumented   | `GetNflPlayerResearch(year int, week int, seasonType SeasonType)`        | Get player research data (ownership, start rates) for a specific week       | ✅          |
+| Undocumented   | `GetNflPlayerNews(playerID string, limit int)`                           | Get recent news for a specific NFL player                                   | ✅          |
 | Undocumented   | `GetNflTeamDepthChart(team string)`                                      | Get depth chart for a specific NFL team                                     | ✅          |
-| Undocumented   | `GetNflSchedule(year int, postseason bool)`                              | Get NFL schedule for a specific season (regular or postseason)              | ✅          |
-| Undocumented   | `GetNflScores(year int, postseason bool)`                                | Get NFL scores for a specific season (regular or postseason)                | ✅          |
+| Undocumented   | `GetNflSchedule(year int, seasonType SeasonType)`                        | Get NFL schedule for a regular season or postseason                         | ✅          |
+| Undocumented   | `GetNflScores(year int, seasonType SeasonType)`                          | Get NFL scores for a regular season or postseason                           | ✅          |
 
 ## License
 

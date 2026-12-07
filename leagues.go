@@ -248,7 +248,7 @@ type SportState struct {
 
 // Get all leagues for a specific user, sport, and season.
 // (GET `https://api.sleeper.app/v1/user/<user_id>/leagues/<sport>/<season>`)
-func (c *Client) GetAllLeaguesForUser(user_id string, sport string, season int) ([]League, error) {
+func (c *Client) GetAllLeaguesForUser(userID string, sport string, season int) ([]League, error) {
 	leagues := []League{}
 
 	// Sleeper only has data from 2009 to present
@@ -256,7 +256,7 @@ func (c *Client) GetAllLeaguesForUser(user_id string, sport string, season int) 
 		return leagues, errors.New("invalid year - must be between 2009 and current")
 	}
 
-	url := fmt.Sprintf("%s/v1/user/%s/leagues/%s/%d", c.sleeperURL, user_id, sport, season)
+	url := fmt.Sprintf("%s/v1/user/%s/leagues/%s/%d", c.sleeperURL, userID, sport, season)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -268,12 +268,12 @@ func (c *Client) GetAllLeaguesForUser(user_id string, sport string, season int) 
 	return leagues, err
 }
 
-// Get a specific league by the league_id.
+// Get a specific league by its ID.
 // (GET `https://api.sleeper.app/v1/league/<league_id>`)
-func (c *Client) GetLeague(league_id string) (League, error) {
+func (c *Client) GetLeague(leagueID string) (League, error) {
 	league := League{}
 
-	url := fmt.Sprintf("%s/v1/league/%s", c.sleeperURL, league_id)
+	url := fmt.Sprintf("%s/v1/league/%s", c.sleeperURL, leagueID)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -287,10 +287,10 @@ func (c *Client) GetLeague(league_id string) (League, error) {
 
 // Get all rosters in a league.
 // (GET `https://api.sleeper.app/v1/league/<league_id>/rosters`)
-func (c *Client) GetRosters(league_id string) ([]Roster, error) {
+func (c *Client) GetRosters(leagueID string) ([]Roster, error) {
 	rosters := []Roster{}
 
-	url := fmt.Sprintf("%s/v1/league/%s/rosters", c.sleeperURL, league_id)
+	url := fmt.Sprintf("%s/v1/league/%s/rosters", c.sleeperURL, leagueID)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -303,10 +303,10 @@ func (c *Client) GetRosters(league_id string) ([]Roster, error) {
 
 // Get all users in a league.
 // (GET `https://api.sleeper.app/v1/league/<league_id>/users`)
-func (c *Client) GetLeagueUsers(league_id string) ([]LeagueUser, error) {
+func (c *Client) GetLeagueUsers(leagueID string) ([]LeagueUser, error) {
 	leagueUsers := []LeagueUser{}
 
-	url := fmt.Sprintf("%s/v1/league/%s/users", c.sleeperURL, league_id)
+	url := fmt.Sprintf("%s/v1/league/%s/users", c.sleeperURL, leagueID)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -320,10 +320,10 @@ func (c *Client) GetLeagueUsers(league_id string) ([]LeagueUser, error) {
 
 // Get all matchups in a league for a given week. Each object in the list represents one team. The two teams with the same matchup_id match up against each other.
 // (GET `https://api.sleeper.app/v1/league/<league_id>/matchups/<week>`)
-func (c *Client) GetMatchups(league_id string, week int) ([]Matchup, error) {
+func (c *Client) GetMatchups(leagueID string, week int) ([]Matchup, error) {
 	matchups := []Matchup{}
 
-	url := fmt.Sprintf("%s/v1/league/%s/matchups/%d", c.sleeperURL, league_id, week)
+	url := fmt.Sprintf("%s/v1/league/%s/matchups/%d", c.sleeperURL, leagueID, week)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -336,10 +336,10 @@ func (c *Client) GetMatchups(league_id string, week int) ([]Matchup, error) {
 
 // Get the playoff winners bracket for a league for 4, 6, and 8 team playoffs.
 // (GET `https://api.sleeper.app/v1/league/<league_id>/winners_bracket`)
-func (c *Client) GetPlayoffsWinnersBracket(league_id string) ([]PlayoffRound, error) {
+func (c *Client) GetPlayoffsWinnersBracket(leagueID string) ([]PlayoffRound, error) {
 	playoffRounds := []PlayoffRound{}
 
-	url := fmt.Sprintf("%s/v1/league/%s/winners_bracket", c.sleeperURL, league_id)
+	url := fmt.Sprintf("%s/v1/league/%s/winners_bracket", c.sleeperURL, leagueID)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -352,10 +352,10 @@ func (c *Client) GetPlayoffsWinnersBracket(league_id string) ([]PlayoffRound, er
 
 // Get the playoff losers bracket for a league for 4, 6, and 8 team playoffs.
 // (GET `https://api.sleeper.app/v1/league/<league_id>/losers_bracket`)
-func (c *Client) GetPlayoffsLosersBracket(league_id string) ([]PlayoffRound, error) {
+func (c *Client) GetPlayoffsLosersBracket(leagueID string) ([]PlayoffRound, error) {
 	playoffRounds := []PlayoffRound{}
 
-	url := fmt.Sprintf("%s/v1/league/%s/losers_bracket", c.sleeperURL, league_id)
+	url := fmt.Sprintf("%s/v1/league/%s/losers_bracket", c.sleeperURL, leagueID)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -368,10 +368,10 @@ func (c *Client) GetPlayoffsLosersBracket(league_id string) ([]PlayoffRound, err
 
 // Get all free agent transactions, waivers and trades.
 // (GET `https://api.sleeper.app/v1/league/<league_id>/transactions/<round>`)
-func (c *Client) GetTransactions(league_id string, round int) ([]Transaction, error) {
+func (c *Client) GetTransactions(leagueID string, round int) ([]Transaction, error) {
 	transactions := []Transaction{}
 
-	url := fmt.Sprintf("%s/v1/league/%s/transactions/%d", c.sleeperURL, league_id, round)
+	url := fmt.Sprintf("%s/v1/league/%s/transactions/%d", c.sleeperURL, leagueID, round)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -384,10 +384,10 @@ func (c *Client) GetTransactions(league_id string, round int) ([]Transaction, er
 
 // Get all traded picks in a league, including future picks.
 // (GET `https://api.sleeper.app/v1/league/<league_id>/traded_picks`)
-func (c *Client) GetLeagueTradedPicks(league_id string) ([]TradedPick, error) {
+func (c *Client) GetLeagueTradedPicks(leagueID string) ([]TradedPick, error) {
 	tradedPicks := []TradedPick{}
 
-	url := fmt.Sprintf("%s/v1/league/%s/traded_picks", c.sleeperURL, league_id)
+	url := fmt.Sprintf("%s/v1/league/%s/traded_picks", c.sleeperURL, leagueID)
 
 	data, err := c.getRequest(url)
 	if err != nil {

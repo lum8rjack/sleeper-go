@@ -87,7 +87,7 @@ type TradedPick struct {
 
 // Get all drafts by a user.
 // (GET `https://api.sleeper.app/v1/user/<user_id>/drafts/<sport>/<season>`)
-func (c *Client) GetDraftsForUser(user_id string, sport string, season int) ([]Draft, error) {
+func (c *Client) GetDraftsForUser(userID string, sport string, season int) ([]Draft, error) {
 	drafts := []Draft{}
 
 	// Sleeper only has data from 2009 to present
@@ -95,7 +95,7 @@ func (c *Client) GetDraftsForUser(user_id string, sport string, season int) ([]D
 		return drafts, errors.New("invalid year - must be between 2009 and current")
 	}
 
-	url := fmt.Sprintf("%s/v1/user/%s/drafts/%s/%d", c.sleeperURL, user_id, sport, season)
+	url := fmt.Sprintf("%s/v1/user/%s/drafts/%s/%d", c.sleeperURL, userID, sport, season)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -109,10 +109,10 @@ func (c *Client) GetDraftsForUser(user_id string, sport string, season int) ([]D
 
 // Get all drafts for a league.
 // (GET `https://api.sleeper.app/v1/league/<league_id>/drafts`)
-func (c *Client) GetDraftsForLeague(league_id string) ([]Draft, error) {
+func (c *Client) GetDraftsForLeague(leagueID string) ([]Draft, error) {
 	drafts := []Draft{}
 
-	url := fmt.Sprintf("%s/v1/league/%s/drafts", c.sleeperURL, league_id)
+	url := fmt.Sprintf("%s/v1/league/%s/drafts", c.sleeperURL, leagueID)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -126,10 +126,10 @@ func (c *Client) GetDraftsForLeague(league_id string) ([]Draft, error) {
 
 // Get a specific draft.
 // (GET `https://api.sleeper.app/v1/draft/<draft_id>`)
-func (c *Client) GetDraft(draft_id string) (Draft, error) {
+func (c *Client) GetDraft(draftID string) (Draft, error) {
 	draft := Draft{}
 
-	url := fmt.Sprintf("%s/v1/draft/%s", c.sleeperURL, draft_id)
+	url := fmt.Sprintf("%s/v1/draft/%s", c.sleeperURL, draftID)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -143,10 +143,10 @@ func (c *Client) GetDraft(draft_id string) (Draft, error) {
 
 // Get all picks in a draft.
 // (GET `https://api.sleeper.app/v1/draft/<draft_id>/picks`)
-func (c *Client) GetAllDraftPicks(draft_id string) ([]DraftPlayer, error) {
+func (c *Client) GetAllDraftPicks(draftID string) ([]DraftPlayer, error) {
 	draftPlayers := []DraftPlayer{}
 
-	url := fmt.Sprintf("%s/v1/draft/%s/picks", c.sleeperURL, draft_id)
+	url := fmt.Sprintf("%s/v1/draft/%s/picks", c.sleeperURL, draftID)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -160,10 +160,10 @@ func (c *Client) GetAllDraftPicks(draft_id string) ([]DraftPlayer, error) {
 
 // Get all traded picks in a draft.
 // (GET `https://api.sleeper.app/v1/draft/<draft_id>/traded_picks`)
-func (c *Client) GetDraftTradedPicks(draft_id string) ([]TradedPick, error) {
+func (c *Client) GetDraftTradedPicks(draftID string) ([]TradedPick, error) {
 	tradedPicks := []TradedPick{}
 
-	url := fmt.Sprintf("%s/v1/draft/%s/traded_picks", c.sleeperURL, draft_id)
+	url := fmt.Sprintf("%s/v1/draft/%s/traded_picks", c.sleeperURL, draftID)
 
 	data, err := c.getRequest(url)
 	if err != nil {

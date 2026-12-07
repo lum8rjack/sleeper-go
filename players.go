@@ -133,10 +133,10 @@ func GetAllPlayers(file string) (Players, error) {
 
 // Get a list of trending players based on adds or drops in the past 24 hours. Trending type is add or drop.
 // (GET `https://api.sleeper.app/v1/players/<sport>/trending/<type>`)
-func (c *Client) GetTrendingPlayers(sport string, trending_type string) ([]TrendingPlayer, error) {
+func (c *Client) GetTrendingPlayers(sport string, trendingType string) ([]TrendingPlayer, error) {
 	trendingPlayer := []TrendingPlayer{}
 
-	url := fmt.Sprintf("%s/v1/players/%s/trending/%s", c.sleeperURL, sport, trending_type)
+	url := fmt.Sprintf("%s/v1/players/%s/trending/%s", c.sleeperURL, sport, trendingType)
 
 	data, err := c.getRequest(url)
 	if err != nil {
@@ -150,10 +150,10 @@ func (c *Client) GetTrendingPlayers(sport string, trending_type string) ([]Trend
 
 // Get a list of trending players based on adds or drops in the past X hours. Trending type is add or drop.
 // (GET `https://api.sleeper.app/v1/players/<sport>/trending/<type>?lookback_hours=<hours>&limit=<int>`)
-func (c *Client) GetTrendingPlayersParams(sport string, trending_type string, hours int, limit int) ([]TrendingPlayer, error) {
+func (c *Client) GetTrendingPlayersParams(sport string, trendingType string, hours int, limit int) ([]TrendingPlayer, error) {
 	trendingPlayer := []TrendingPlayer{}
 
-	url := fmt.Sprintf("%s/v1/players/%s/trending/%s?lookback_hours=%d&limit=%d", c.sleeperURL, sport, trending_type, hours, limit)
+	url := fmt.Sprintf("%s/v1/players/%s/trending/%s?lookback_hours=%d&limit=%d", c.sleeperURL, sport, trendingType, hours, limit)
 
 	data, err := c.getRequest(url)
 	if err != nil {

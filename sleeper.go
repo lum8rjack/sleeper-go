@@ -21,6 +21,23 @@ const (
 	sleeperBaseURL string = "https://api.sleeper.app"
 )
 
+// SeasonType is the regular-season or postseason segment in Sleeper URLs.
+type SeasonType string
+
+const (
+	SeasonRegular SeasonType = "regular"
+	SeasonPost    SeasonType = "post"
+)
+
+func (s SeasonType) validate() error {
+	switch s {
+	case SeasonRegular, SeasonPost:
+		return nil
+	default:
+		return fmt.Errorf("invalid season type %q", s)
+	}
+}
+
 var (
 	errorCodes = map[int]string{
 		400: "Bad Request",
